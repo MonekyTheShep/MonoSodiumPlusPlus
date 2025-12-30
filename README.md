@@ -1,6 +1,6 @@
 # MonoSodiumPlusPlus
 basic e621 wrapper in haxe.
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/E621_logo.svg/960px-E621_logo.svg.png" alt="Matter" width="30%" />
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/E621_logo.svg/960px-E621_logo.svg.png" alt="Matter" width="30%" style="float: left;" />
 
 > [!IMPORTANT]
 > **Warning:** This library defaults to the e926 (sfw version). Changing the args may expose adult content. Use responsibly.
