@@ -14,8 +14,8 @@ basic e621 wrapper in haxe.
 # TODO
 
 ```
-Authentication doesnt work since i messed up the header. I'll fix it on 31/12/25
 More endpoints
+Custom requests for PATCH and DELETE
 ```
 
 
