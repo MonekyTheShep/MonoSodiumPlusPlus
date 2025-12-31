@@ -1,5 +1,11 @@
+# Source folder
 -cp src
--main Main
+
+# Include your library
 -lib monosodiumplusplus
--lib monosodium
+
+# Main entry point
+-main Main
+
+# Haxe target
 -cpp build/cpp
