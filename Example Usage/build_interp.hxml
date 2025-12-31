@@ -3,6 +3,7 @@
 
 # Include your library
 -lib monosodiumplusplus
+-lib monosodium
 
 # Main entry point
 -main Main

@@ -8,21 +8,20 @@ import haxe.Json;
 class SinglePost extends EndPoint {   
     public function search(id:String, onSuccess:PostSchema->Void, onError:String->Void):Void { 
 
-        var url = monosodium.getUrl() + Routes.PostById(id);
+        final url = monosodium.getUrl() + Routes.PostById(id);
 
-        if (this.monosodium.verboseMode) {
-            trace("Fetching Single Post:", id);
-        }
+        final verboseModeData:String = 'Fetching Single Post';
+		(this.monosodium.verboseMode) ? trace(verboseModeData) : null;
 
         setParam("id", id);
-        setHeader("User-Agent", Constants.DEFAULT_USER_AGENT);
 
         request(url, data -> {
             var postData:PostSchema;
             postData = Json.parse(data);
-            onSuccess(postData);
+            // return data if it isnt null
+            (postData != null) ? onSuccess(postData): onError("Failed to parse JSON!");
         }, err -> {
-             onError("Failed to request data;");
+             onError("Failed to request data");
         }, false);
         
     }

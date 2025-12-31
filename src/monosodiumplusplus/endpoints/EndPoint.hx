@@ -20,13 +20,14 @@ class EndPoint {
     public function request(url:String, onSuccess:String->Void, onError:String->Void, method:Bool):Void {
         var haxeHTTP:Http = new Http(url);
 
-        if (monosodium.verboseMode) {
-            trace("Url Receiver:", url);
-        }
+        final verboseModeData:String = 'Url Receiver: $url';
+		(this.monosodium.verboseMode) ? trace(verboseModeData) : null;
 
         if (monosodium.username != null && monosodium.api_token != null) {
 			setHeader("Authorization", "Basic " + Base64.encode(Bytes.ofString(monosodium.username + ":" + monosodium.api_token)));
 		}
+
+        setHeader("User-Agent", Constants.DEFAULT_USER_AGENT);
 
         for (name => value in params) {
             if (monosodium.verboseMode) {

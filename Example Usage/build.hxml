@@ -3,9 +3,4 @@
 
 # Include your library
 -lib monosodiumplusplus
-
-# Main entry point
--main Main
-
-# Haxe target
 -cpp build/cpp

@@ -51,15 +51,14 @@ class Posts extends EndPoint{
 
 
         
-        var url:String = monosodium.getUrl() + Routes.Posts;
+        final url:String = monosodium.getUrl() + Routes.Posts;
 
-                
-        if (this.monosodium.verboseMode) {
-            trace("Fetching Posts");
-            trace("Tags:", tags);
-            trace("Page Number:", page);
-            trace("Page Limit", limit);
-        }
+        final verboseModeData:String = '
+		Fetching Random Post
+		\nTags: $tags
+        \nPage Number: $page
+        \nPage Limit: $limit';
+		(this.monosodium.verboseMode) ? trace(verboseModeData) : null;
 
        if (tags.length > 0) {
                 var combineTags:String = tags.join(" ");
@@ -73,16 +72,14 @@ class Posts extends EndPoint{
         if (page != null) {
             setParam("page", page);
         }
-        
-        setHeader("User-Agent", Constants.DEFAULT_USER_AGENT);
 
  
         request(url, data -> {
             var postData:PostsSchema;
             postData = Json.parse(data);
-            onSuccess(postData);
+            (postData != null) ? onSuccess(postData): onError("Failed to parse JSON!");
         }, err -> {
-             onError("Failed to request data;");
+             onError("Failed to request data");
         }, false);
     }
 }
