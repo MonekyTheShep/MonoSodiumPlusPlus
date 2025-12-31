@@ -28,18 +28,18 @@ class Main {
         , err -> trace("Error: " + err));
 
 
-        api.randomPost
-        .setTag("solo")
-        .setTag("-female")
-        .setTag("femboy")
-        .setTag("curvy_figure");
+        // api.randomPost
+        // .setTag("solo")
+        // .setTag("-female")
+        // .setTag("femboy")
+        // .setTag("curvy_figure");
 
 
-        api.randomPost.search(
-            postData -> {   
-                trace(postData.file_url);      
-            }
-        , err -> trace("Error: " + err));  
+        // api.randomPost.search(
+        //     postData -> {   
+        //         trace(postData.file_url);      
+        //     }
+        // , err -> trace("Error: " + err));  
     }   
 }
 

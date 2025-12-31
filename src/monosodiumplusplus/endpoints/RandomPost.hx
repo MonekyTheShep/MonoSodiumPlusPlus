@@ -24,9 +24,7 @@ class RandomPost extends EndPoint {
 	public function search(onSuccess:RandomPostSchema->Void, onError:String->Void):Void {
 		final url:String = monosodium.getUrl() + Routes.RandomPost;
 
-		final verboseModeData:String = '
-		Fetching Random Post
-		\nTags: $tags';
+		final verboseModeData:String = 'Fetching Random Post\nTags: $tags';
 		(this.monosodium.verboseMode) ? trace(verboseModeData) : null;
 
 		if (tags.length > 0) {

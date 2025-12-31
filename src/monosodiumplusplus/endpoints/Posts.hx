@@ -53,11 +53,7 @@ class Posts extends EndPoint{
         
         final url:String = monosodium.getUrl() + Routes.Posts;
 
-        final verboseModeData:String = '
-		Fetching Random Post
-		\nTags: $tags
-        \nPage Number: $page
-        \nPage Limit: $limit';
+        final verboseModeData:String = 'Fetching Multiple Posts\nTags: $tags\nPage Number: $page\nPage Limit: $limit';
 		(this.monosodium.verboseMode) ? trace(verboseModeData) : null;
 
        if (tags.length > 0) {
