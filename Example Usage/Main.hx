@@ -8,7 +8,7 @@ import monosodiumplusplus.RateLimiter;
 class Main {
     static function main() {
         var api:MonoSodiumPlusPlus = new MonoSodiumPlusPlus();
-        
+        api.verboseMode = true;
 
         api.posts
             .setTag("solo")
@@ -35,16 +35,11 @@ class Main {
         .setTag("curvy_figure");
 
 
-        var rateLimiter = new RateLimiter(2, 100);
-        
-        for (i in 0...100) {
-            rateLimiter.acquire();
-            api.randomPost.search(
-                postData -> {   
-                    trace(postData.file_url);      
-                }
-            , err -> trace("Error: " + err));       
-        }
+        api.randomPost.search(
+            postData -> {   
+                trace(postData.file_url);      
+            }
+        , err -> trace("Error: " + err));  
     }   
 }
 

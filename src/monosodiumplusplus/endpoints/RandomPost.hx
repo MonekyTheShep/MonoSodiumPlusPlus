@@ -22,14 +22,12 @@ class RandomPost extends EndPoint {
 	}
 
 	public function search(onSuccess:RandomPostSchema->Void, onError:String->Void):Void {
-		var url:String = monosodium.getUrl() + Routes.RandomPost;
+		final url:String = monosodium.getUrl() + Routes.RandomPost;
 
-		if (this.monosodium.verboseMode) {
-			trace("Fetching Random Post");
-			trace("Tags:", tags);
-		}
-
-		setHeader("User-Agent", Constants.DEFAULT_USER_AGENT);
+		final verboseModeData:String = '
+		Fetching Random Post
+		\nTags: $tags';
+		(this.monosodium.verboseMode) ? trace(verboseModeData) : null;
 
 		if (tags.length > 0) {
 			var combineTags:String = tags.join(" ");
@@ -46,9 +44,9 @@ class RandomPost extends EndPoint {
 				Reflect.setField(postData, field, value);
 				// trace("field " + field + ": value=" + value + " type=" + Type.typeof(value));
 			}
-			onSuccess(postData);
+			(postData != null) ? onSuccess(postData): onError("Failed to parse JSON!");
 		}, err -> {
-			onError("Failed to request data;");
+			onError("Failed to request data");
 		}, false);
 
 		// request(url, data -> {
