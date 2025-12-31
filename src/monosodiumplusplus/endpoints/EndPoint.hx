@@ -30,17 +30,12 @@ class EndPoint {
         setHeader("User-Agent", Constants.DEFAULT_USER_AGENT);
 
         for (name => value in params) {
-            if (monosodium.verboseMode) {
-                trace("Settings Params", params);
-            }
+            (monosodium.verboseMode) ? trace("Setting Param:", name, value) : null;
             haxeHTTP.setParameter(name, value);
         }
 
         for (headerName => value in header) {
-
-            if (monosodium.verboseMode) {
-                trace("Settings Header", header);
-            }
+            (monosodium.verboseMode) ? trace("Setting Header:", headerName, value) : null;
             haxeHTTP.setHeader(headerName, value);
         }
 
