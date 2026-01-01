@@ -1,4 +1,4 @@
-package monosodiumplusplus.endpoints;
+package monosodiumplusplus.endpoints.posts;
 
 import monosodiumplusplus.endpoints.schemas.RandomPostSchema;
 import haxe.crypto.Base64;

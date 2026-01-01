@@ -1,9 +1,9 @@
 package monosodiumplusplus;
 
 
-import monosodiumplusplus.endpoints.RandomPost;
-import monosodiumplusplus.endpoints.Post;
-import monosodiumplusplus.endpoints.Posts;
+import monosodiumplusplus.endpoints.posts.RandomPost;
+import monosodiumplusplus.endpoints.posts.Post;
+import monosodiumplusplus.endpoints.posts.Posts;
 
 enum abstract MonosodiumFlavor(String) from String to String {
     final E621:MonosodiumFlavor = "e621";
