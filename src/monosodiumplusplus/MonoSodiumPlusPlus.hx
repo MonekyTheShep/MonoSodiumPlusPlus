@@ -44,6 +44,9 @@ class MonoSodiumPlusPlus {
         this.randomPost = new RandomPost(this);
     }
     
+    /**
+     * return the current API url receiver
+     */
 
     public function getUrl():String {
 
