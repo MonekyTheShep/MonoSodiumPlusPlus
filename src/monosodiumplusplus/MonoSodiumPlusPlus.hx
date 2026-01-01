@@ -10,6 +10,15 @@ enum abstract MonosodiumFlavor(String) from String to String {
     final E926:MonosodiumFlavor = "e926";
 }
 
+/**
+ * Entry point to the MonoSodiumPlusPlus (e621) wrapper
+ * 
+ * 
+ * 
+ * @see https://e621.wiki
+ */
+
+
 class MonoSodiumPlusPlus {
     
     public var username:String;
@@ -21,6 +30,11 @@ class MonoSodiumPlusPlus {
     public var randomPost:RandomPost;
     public var verboseMode:Bool;
     
+
+    /**
+     * Constructor
+     * @param monosodiumType place MonosodiumFlavor.E621 here if you want to use E621 (NSFW) version.
+     */
 
     public function new(?monosodiumType:MonosodiumFlavor = MonosodiumFlavor.E926) {
         this.monsodiumType = monosodiumType;
@@ -42,6 +56,12 @@ class MonoSodiumPlusPlus {
         }
         return url;
     }
+
+    /**
+     * Login to the API
+     * @param username Username
+     * @param api_token Api Token
+     */
 
     public function login(username:String, api_token:String):Void {
         this.username = username;

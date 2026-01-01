@@ -10,7 +10,12 @@ import haxe.Json;
 
 
 
-
+/**
+ * Posts endpoint
+ * 
+ * 
+ * @see https://e621.wiki
+ */
 
 class Posts extends EndPoint{
     var tags:Array<String> = [];
@@ -18,11 +23,23 @@ class Posts extends EndPoint{
     var limit:String;
     var page:String;
 
+    /**
+     * Add a tag
+     * @param tag The tag you want to add to the list
+	 * @see https://e621.net/wiki_pages/11250
+     */
+
     public function setTag(tag:String):Posts {
         this.tags.push(tag);
         return this;
     }
+    
 
+    /**
+     * Remove a tag
+     * @param tag Remove a tag from the list
+	 * @see https://e621.net/wiki_pages/11250
+     */
 
     public function removeTag(tag:String):Posts {
         if(this.tags.contains(tag)) {
@@ -37,15 +54,32 @@ class Posts extends EndPoint{
     //     return this;
     // }
 
+    /**
+     * Set a page
+     * @param page page number
+     */
+
     public function setPage(page:Int):Posts {
         this.page = Std.string(page);
         return this;
     }
 
+    /**
+     * Set a page limit
+     * @param limit page limit
+     */
+
     public function setLimit(limit:Int):Posts {
         this.limit = Std.string(limit);
         return this;
     }
+
+
+    /**
+     * Search Post EndPoint
+     * @param onSuccess Callback for the Posts data
+	 * @param onError Callback for a string with the error 
+     */
 
     public function search(onSuccess:PostsSchema->Void, onError:String->Void):Void {
 

@@ -5,13 +5,32 @@ import haxe.crypto.Base64;
 import haxe.io.Bytes;
 import haxe.Json;
 
+
+/**
+ * Random Post endpoint
+ * 
+ * 
+ * @see https://e621.wiki
+ */
+
 class RandomPost extends EndPoint {
 	var tags:Array<String> = [];
 
+	/**
+     * Add a tag
+     * @param tag The tag you want to add to the list
+	 * @see https://e621.net/wiki_pages/11250
+     */
 	public function setTag(tag:String):RandomPost {
 		this.tags.push(tag);
 		return this;
 	}
+
+	/**
+     * Remove a tag
+     * @param tag Remove a tag from the list
+	 * @see https://e621.net/wiki_pages/11250
+     */
 
 	public function removeTag(tag:String):RandomPost {
 		if (this.tags.contains(tag)) {
@@ -20,6 +39,12 @@ class RandomPost extends EndPoint {
 
 		return this;
 	}
+
+	/**
+     * Search Random Post EndPoint
+     * @param onSuccess Callback for the RandomPost data
+	 * @param onError Callback for a string with the error 
+     */
 
 	public function search(onSuccess:RandomPostSchema->Void, onError:String->Void):Void {
 		final url:String = monosodium.getUrl() + Routes.RandomPost;

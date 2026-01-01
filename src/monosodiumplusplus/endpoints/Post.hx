@@ -5,7 +5,24 @@ import haxe.io.Bytes;
 import monosodiumplusplus.endpoints.schemas.PostsSchema;
 import haxe.Json;
 
-class SinglePost extends EndPoint {   
+
+/**
+ * Post endpoint
+ * 
+ * 
+ * @see https://e621.wiki
+ */
+
+
+ 
+class SinglePost extends EndPoint {  
+    
+    /**
+     * Search Post EndPoint
+     * @param onSuccess Callback for the Post data
+	 * @param onError Callback for a string with the error 
+     */ 
+
     public function search(id:String, onSuccess:PostSchema->Void, onError:String->Void):Void { 
 
         final url = monosodium.getUrl() + Routes.PostById(id);
