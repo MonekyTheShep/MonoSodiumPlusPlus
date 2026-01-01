@@ -1,4 +1,4 @@
-package monosodiumplusplus.endpoints.schemas;
+package monosodiumplusplus.endpoints.posts.schemas;
 
 typedef PostsSchema = {
     var posts:Array<Post>;

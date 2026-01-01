@@ -1,4 +1,4 @@
-// package monosodiumplusplus.endpoints.schemas;
+// package monosodiumplusplus.endpoints.posts.schemas;
 
 
 // // why is it using a seperate schematic for random posts 

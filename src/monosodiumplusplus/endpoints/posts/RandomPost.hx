@@ -1,6 +1,6 @@
 package monosodiumplusplus.endpoints.posts;
 
-import monosodiumplusplus.endpoints.schemas.RandomPostSchema;
+import monosodiumplusplus.endpoints.posts.schemas.PostsSchema;
 import haxe.crypto.Base64;
 import haxe.io.Bytes;
 import haxe.Json;

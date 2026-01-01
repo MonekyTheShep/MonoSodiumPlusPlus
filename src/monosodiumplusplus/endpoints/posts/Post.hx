@@ -2,7 +2,7 @@ package monosodiumplusplus.endpoints.posts;
 
 import haxe.crypto.Base64;
 import haxe.io.Bytes;
-import monosodiumplusplus.endpoints.schemas.PostsSchema;
+import monosodiumplusplus.endpoints.posts.schemas.PostsSchema;
 import haxe.Json;
 
 
