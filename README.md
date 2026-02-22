@@ -2,7 +2,9 @@
 
 <img src="https://static1.e621.net/data/mascots/4aad3e01ade263ce41dfcce6b2a69115.png" alt="Matter" width="30%" />
 
-basic e621 wrapper in haxe.
+Basic e621 wrapper in haxe.
+This library is not thread safe. 
+
 
 
 > **Warning:** This library defaults to the e926 (sfw version). Changing the args may expose adult content. Use responsibly.
