@@ -28,27 +28,6 @@ class MultiPost extends BasePost {
         }
     }
 
-    /**
-    * Set a page
-    * @param page page number between 0-750
-    */
-
-    function setPage(page:Int):MultiPost {
-        this.page = page;
-        return this;
-    }
-
-    /**
-    * Set a page limit
-    * @param limit post limit between 1-320
-    */
-
-    function setLimit(limit:Int):MultiPost {
-        this.limit = limit;
-        return this;
-    }
-
-
     override function buildParams():Map<String, String> {
         var params:Map<String, String> = [];
         if (tags.length > 0) {
@@ -76,8 +55,8 @@ class MultiPost extends BasePost {
 
         if (this.monosodium.verboseMode) Utility.verboseTrace('Fetching Multiple Posts');
 
-        setLimit(postLimit);
-        setPage(pageNumber);
+        limit = postLimit;
+        page = pageNumber;
 
         var request:EndPointRequest = {
             url: url,
