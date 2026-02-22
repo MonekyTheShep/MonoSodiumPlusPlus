@@ -1,12 +1,8 @@
 package monosodiumplusplus.endpoints.base;
 
 import monosodiumplusplus.net.EndPointRequestApi;
-import haxe.Json;
-import haxe.http.HttpMethod;
-
 
 import monosodiumplusplus.MonoSodiumPlusPlus;
-import monosodiumplusplus.net.HttpBuilder;
 
 // should i make it handle http?
 class EndPoint {
