@@ -37,6 +37,14 @@ class BasePost extends EndPoint{
     }
 
     /**
+    * Clear all tags from array
+    */
+
+    public function clearTags():Void {   
+        tags = [];
+    }
+
+    /**
     * Return a iterator to tags in array.
     * @return Iterator of tags.
     */
