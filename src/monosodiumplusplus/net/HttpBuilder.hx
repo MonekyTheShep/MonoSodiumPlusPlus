@@ -66,32 +66,37 @@ class HttpBuilder {
 
 		var concatenateUrl:String = url + ((queryString.length > 0) ? '?$queryString' : '');
 
-		// Build Header
-		final h:DynamicAccess<String> = {
-			"User-Agent": Constants.DEFAULT_USER_AGENT,
-			"Accept": "application/json"
-		};
+		/**
+			Build Headers with JS Header
+			https://api.haxe.org/js/html/Headers.html
+		**/ 
+		var initialHeaders:Array<Array<String>> = [["User-Agent", Constants.DEFAULT_USER_AGENT], ["User-Agent", "application/json"]];
+		var buildHeaders:Headers = new Headers(initialHeaders);
 
 		for (headerName => headerValue in header) {
-			h.set(headerName, headerValue);	
+			buildHeaders.append(headerName, headerValue);
 		}
-		
-		final options:Dynamic = {
+
+		/**
+			Build the Request with RequestInit
+			https://api.haxe.org/js/html/RequestInit.html
+		**/
+		final options:RequestInit = {
 			method: method,
-			options.headers = h;
-		};
+		}
 
 		if (postData != null  && (method == Patch)) {
-			h.set("Content-Type", "application/json");
 			options.body = (untyped JSON).stringify(postData);
+			buildHeaders.append("Content-Type", "application/json");
 		}
+
+		options.headers = buildHeaders;
 
 
 		/**
 			Haxe Extern exposes the fetch in Browser.
 			Uses promises to return data.
 			https://api.haxe.org/js/lib/Promise.html
-
 		**/ 
 		
 		js.Browser.window.fetch(concatenateUrl, options).then(res ->  {
@@ -104,17 +109,6 @@ class HttpBuilder {
         }).catchError(err -> {
 			onError(err);
 		});
-
-		// var p = untyped fetch(concatenateUrl, options);
-        // untyped p.then(res ->  {
-		// 	if (!res.ok) {
-      	// 		throw 'HTTP error! Status: ${res.status}';
-    	// 	}
-		// 	return res.text();
-        // }).then(data ->  {
-        //     onData(data);
-        // });
-
 		#end
 	}
 
