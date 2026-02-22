@@ -60,12 +60,11 @@ class EndPoint {
             }    
         }
 
-
-        httpBuilder.onData = data -> {
+        httpBuilder.onData = (data:String) -> {
             onSuccess(data);
         }
 
-        httpBuilder.onError = err -> {
+        httpBuilder.onError = (err:String) -> {
             onError(err);
         }
         
