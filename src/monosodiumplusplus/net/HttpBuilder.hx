@@ -62,7 +62,7 @@ class HttpBuilder {
 
 		#if js
 		// Build Params
-		var parseUrl = new URL(url);
+		var parseUrl:URL = new URL(url);
 		
  		for (paramName => paramValue in params) {
 			parseUrl.searchParams.append(paramName, paramValue);
