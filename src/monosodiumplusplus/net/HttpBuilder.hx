@@ -23,7 +23,7 @@ class HttpBuilder {
 	}
 
 	public function customRequest(url:String, method:HttpMethod):Void {
-		if (url.length < 0) throw "Can't have empty URL";
+		if (url.length == 0) throw "Can't have empty URL";
 
 		#if sys
 		haxeHTTP = new Http(url);

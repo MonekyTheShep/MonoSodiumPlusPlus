@@ -1,5 +1,6 @@
 package monosodiumplusplus.endpoints.base;
 
+import haxe.macro.Expr.Constant;
 import haxe.http.HttpMethod;
 import haxe.io.Bytes;
 import haxe.crypto.Base64;
@@ -35,9 +36,11 @@ class EndPoint {
         
         var httpBuilder:HttpBuilder = new HttpBuilder();
 
+        if (monosodium.verboseMode) Utility.verboseTrace('Setting User Agent: ' + Constants.DEFAULT_USER_AGENT);
         httpBuilder.setHeader("User-Agent", Constants.DEFAULT_USER_AGENT);
         
         if (monosodium.username != null && monosodium.api_token != null) {
+            if (monosodium.verboseMode) Utility.verboseTrace('Setting Auth - ' + monosodium.username + ' : ' + Utility.censorString(monosodium.api_token));
 			httpBuilder.setHeader("Authorization", "Basic " + 
             Base64.encode(Bytes.ofString(monosodium.username 
             + ":" + monosodium.api_token)));
