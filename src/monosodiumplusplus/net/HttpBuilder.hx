@@ -72,7 +72,7 @@ class HttpBuilder {
 			Build Headers with JS Header
 			https://api.haxe.org/js/html/Headers.html
 		**/ 
-		var initialHeaders:Array<Array<String>> = [["User-Agent", Constants.DEFAULT_USER_AGENT], ["User-Agent", "application/json"]];
+		var initialHeaders:Array<Array<String>> = [["User-Agent", Constants.DEFAULT_USER_AGENT], ["Accept":, "application/json"]];
 		var buildHeaders:Headers = new Headers(initialHeaders);
 
 		for (headerName => headerValue in header) {
