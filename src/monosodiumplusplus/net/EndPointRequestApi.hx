@@ -63,27 +63,21 @@ class EndPointRequestApi {
             onError(err);
         }
         
-        httpBuilder.onStatus = status -> {
-            if (monosodium.verboseMode) {
-                Utility.verboseTrace('Status code: $status');
-            }
+        httpBuilder.onStatus = (status:String) -> {
+            if (monosodium.verboseMode) Utility.verboseTrace('Status code: $status');
         }
 
         httpBuilder.customRequest(request.url, request.method);
     }
 
      
-   function verboseTrace(method:HttpMethod, userAgent:String, auth:String, params:Map<String, String>) {
+   function verboseTrace(method:HttpMethod, userAgent:String, auth:Null<String>, params:Map<String, String>) {
         Utility.verboseTrace('Setting HTTP Method: ' + method);
         Utility.verboseTrace('Setting User Agent: ' + userAgent);
 
-        if (auth != null) {
-            Utility.verboseTrace('Setting Auth: ' + auth);
-        }
+        if (auth != null) Utility.verboseTrace('Setting Auth: ' + auth);
 
-        if (params != null) {
-            Utility.verboseTrace('Setting Params: ' + Json.stringify(params));
-        }
+        if (Lambda.count(params) != 0) Utility.verboseTrace('Setting Params: ' + Json.stringify(params));
     }
 
 }
