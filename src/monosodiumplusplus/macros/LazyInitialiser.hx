@@ -13,6 +13,7 @@ using Lambda;
 	instance does not need to be loaded into memory. This also effectively makes each endpoint 
 	instance a singleton from within the monosodium instance.
 **/
+
 class LazyInitialiser {
 	macro static public function build():Array<Field> {
 		final fields = Context.getBuildFields();
