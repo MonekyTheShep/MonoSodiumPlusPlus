@@ -50,7 +50,7 @@ class MultiPost extends BasePost {
     * @param onError Callback function that receives the error message
     */
 
-    public function search(pageNumber:Int = 1, postLimit:Int = 320, onSuccess:MultiPostSchema->Void, onError:String->Void):Void {
+    public function search(pageNumber:Int, postLimit:Int, onSuccess:MultiPostSchema->Void, onError:String->Void):Void {
         final url:String = monosodium.getUrl() + Routes.Posts;
 
         if (this.monosodium.verboseMode) Utility.verboseTrace('Fetching Multiple Posts');
