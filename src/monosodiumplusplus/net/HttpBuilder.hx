@@ -6,6 +6,7 @@ import haxe.Http;
 
 #if js
 import js.html.Headers;
+import js.html.URL;
 import js.html.RequestInit;
 import js.html.URLSearchParams;
 #end
