@@ -100,7 +100,7 @@ class HttpBuilder {
 			https://api.haxe.org/js/lib/Promise.html
 		**/ 
 		
-		js.Browser.window.fetch(concatenateUrl, options).then(res ->  {
+		js.Browser.window.fetch(url.href, options).then(res ->  {
 			if (!res.ok) {
       			onError('HTTP error! Status: ${res.status}'); 
     		}
