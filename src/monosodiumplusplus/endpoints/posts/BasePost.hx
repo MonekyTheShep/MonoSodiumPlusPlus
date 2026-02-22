@@ -7,7 +7,7 @@ class BasePost extends EndPoint{
 
     /**
     * Add a tag
-    * @param tag The tag you want to add to the list
+    * @param tag The tag you want to add to array of tags
     */
 
     public function setTag(tag:String):BasePost {
@@ -21,7 +21,7 @@ class BasePost extends EndPoint{
     
     /**
     * Remove a tag
-    * @param tag Remove a tag from the list
+    * @param tag Remove a tag from the array of tags
     */
 
     public function removeTag(tag:String):BasePost {
@@ -34,6 +34,15 @@ class BasePost extends EndPoint{
         }
         
         return this;
+    }
+
+    /**
+    * Return a iterator to tags in array.
+    * @return Iterator of tags.
+    */
+
+    public function getTags():Iterator<String> {   
+        return tags.iterator();
     }
 
     function buildParams():Map<String, String> {
