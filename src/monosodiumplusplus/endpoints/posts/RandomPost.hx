@@ -10,7 +10,7 @@ import haxe.Json;
 
 class RandomPost extends BasePost {
     override function buildParams():Map<String, String> {
-        var params:Map<String, String> = [];
+        var params:Map<String, String> = new Map<String, String>();
         if (tags.length > 0) {
             var combineTags:String = tags.join(" ");
             params["tags"] = combineTags;
