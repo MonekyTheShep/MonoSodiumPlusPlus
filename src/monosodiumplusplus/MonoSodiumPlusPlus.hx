@@ -39,7 +39,7 @@ class MonoSodiumPlusPlus {
 
     public function new(?monosodiumType:MonosodiumFlavor = MonosodiumFlavor.E926) {
         this.monsodiumType = monosodiumType;
-        this.rateLimiter = new RateLimiter(1, 1);
+        this.rateLimiter = new RateLimiter(2, 5);
     }
     
     /**
