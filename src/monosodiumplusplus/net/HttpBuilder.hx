@@ -11,6 +11,7 @@ import js.html.RequestInit;
 import js.html.URLSearchParams;
 #end
 
+// TODO: Implement better Status and Error handling
 class HttpBuilder {
 	var params:Map<String, String>;
 	var header:Map<String, String>;
