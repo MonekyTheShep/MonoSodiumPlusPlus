@@ -86,15 +86,13 @@ class HttpBuilder {
 		**/
 		final options:RequestInit = {
 			method: method,
+			options.headers = buildHeaders
 		}
 
 		if (postData != null  && (method == Patch)) {
 			options.body = postData;
 			buildHeaders.append("Content-Type", "application/json");
 		}
-
-		options.headers = buildHeaders;
-
 
 		/**
 			Haxe Extern exposes the fetch in Browser.
