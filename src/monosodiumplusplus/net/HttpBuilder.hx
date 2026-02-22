@@ -72,21 +72,19 @@ class HttpBuilder {
 			"Accept": "application/json"
 		};
 
-
 		for (headerName => headerValue in header) {
 			h.set(headerName, headerValue);	
 		}
-			
+		
 		final options:Dynamic = {
 			method: method,
+			options.headers = h;
 		};
 
 		if (postData != null  && (method == Patch)) {
-			options.body = (untyped JSON).stringify(postData);
 			h.set("Content-Type", "application/json");
+			options.body = (untyped JSON).stringify(postData);
 		}
-
-		options.headers = h;
 
 		var p = untyped fetch(concatenateUrl, options);
         untyped p.then(res ->  {
