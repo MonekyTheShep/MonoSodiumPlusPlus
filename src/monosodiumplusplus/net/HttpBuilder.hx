@@ -1,10 +1,13 @@
 package monosodiumplusplus.net;
 
-import haxe.macro.Expr.Constant;
-import haxe.DynamicAccess;
 import haxe.io.BytesOutput;
 import haxe.http.HttpMethod;
 import haxe.Http;
+
+#if js
+import js.html.Headers;
+import js.html.RequestInit;
+#end
 
 class HttpBuilder {
 	var params:Map<String, String>;
