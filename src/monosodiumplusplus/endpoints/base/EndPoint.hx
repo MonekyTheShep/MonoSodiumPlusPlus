@@ -1,6 +1,6 @@
 package monosodiumplusplus.endpoints.base;
 
-import haxe.macro.Expr.Constant;
+import haxe.Json;
 import haxe.http.HttpMethod;
 import haxe.io.Bytes;
 import haxe.crypto.Base64;
@@ -36,18 +36,18 @@ class EndPoint {
         
         var httpBuilder:HttpBuilder = new HttpBuilder();
 
-        if (monosodium.verboseMode) Utility.verboseTrace('HTTP Method: ' + request.method);
+        var parseAuth:Null<String> = null;
+        if (monosodium.username != null && monosodium.api_token != null) parseAuth = (monosodium.username + ' : ' + Utility.censorString(monosodium.api_token));
+        
+        if (monosodium.verboseMode) verboseTrace(request.method, Constants.DEFAULT_USER_AGENT, parseAuth, request.params);
 
-        if (monosodium.verboseMode) Utility.verboseTrace('Setting User Agent: ' + Constants.DEFAULT_USER_AGENT);
         httpBuilder.setHeader("User-Agent", Constants.DEFAULT_USER_AGENT);
         
         if (monosodium.username != null && monosodium.api_token != null) {
-            if (monosodium.verboseMode) Utility.verboseTrace('Setting Auth - ' + monosodium.username + ' : ' + Utility.censorString(monosodium.api_token));
 			httpBuilder.setHeader("Authorization", "Basic " + 
             Base64.encode(Bytes.ofString(monosodium.username 
             + ":" + monosodium.api_token)));
 		}
-
 
         if (request.endPointData != null) {
             httpBuilder.setPostData(request.endPointData);
@@ -55,7 +55,6 @@ class EndPoint {
             
         if (request.params != null) { 
             for (name => value in request.params) {
-                if (monosodium.verboseMode) Utility.verboseTrace('Setting Param: $name: $value');
                 httpBuilder.setParam(name, value);
             }    
         }
@@ -75,6 +74,23 @@ class EndPoint {
         }
 
         httpBuilder.customRequest(request.url, request.method);
+    }
+
+    function verboseTrace(method:HttpMethod, userAgent:String, auth:String, params:Map<String, String>) {
+        Utility.verboseTrace('Setting HTTP Method: ' + method);
+        Utility.verboseTrace('Setting User Agent: ' + userAgent);
+
+        if (auth != null) {
+            Utility.verboseTrace('Setting Auth: ' + auth);
+        }
+
+        if (params != null) {
+            Utility.verboseTrace('Setting Params: ' + Json.stringify(params));
+        }
+    }
+
+    function buildParams():Map<String, String> {
+        return [];
     }
 
 }

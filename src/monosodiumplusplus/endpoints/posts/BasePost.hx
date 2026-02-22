@@ -45,8 +45,4 @@ class BasePost extends EndPoint{
         return tags.iterator();
     }
 
-    function buildParams():Map<String, String> {
-        return [];
-    }
-
 }
