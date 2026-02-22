@@ -86,7 +86,7 @@ class HttpBuilder {
 		**/
 		final options:RequestInit = {
 			method: method,
-			options.headers = buildHeaders
+			headers: buildHeaders
 		}
 
 		if (postData != null  && (method == Patch || method == Put || method == Post)) {
