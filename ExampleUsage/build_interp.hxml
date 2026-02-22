@@ -1,0 +1,8 @@
+# Include your library
+-lib monosodiumplusplus
+
+# Main entry point
+-main Main
+
+# Interpreter target
+--interp

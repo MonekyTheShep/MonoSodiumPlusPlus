@@ -1,0 +1,11 @@
+# Copy Example Usage
+-cp ExampleUsage
+
+# Library Source folder
+-cp src
+
+# Main entry point
+-main Main
+
+# Haxe target
+-cpp build/cpp
