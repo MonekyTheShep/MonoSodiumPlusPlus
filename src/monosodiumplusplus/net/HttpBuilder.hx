@@ -86,15 +86,34 @@ class HttpBuilder {
 			options.body = (untyped JSON).stringify(postData);
 		}
 
-		var p = untyped fetch(concatenateUrl, options);
-        untyped p.then(res ->  {
+
+		/**
+			Haxe Extern exposes the fetch in Browser.
+			Uses promises to return data.
+			https://api.haxe.org/js/lib/Promise.html
+
+		**/ 
+		
+		js.Browser.window.fetch(concatenateUrl, options).then(res ->  {
 			if (!res.ok) {
-      			throw 'HTTP error! Status: ${response.status}';
+      			onError('HTTP error! Status: ${res.status}'); 
     		}
 			return res.text();
         }).then(data ->  {
             onData(data);
-        });
+        }).catchError(err -> {
+			onError(err);
+		});
+
+		// var p = untyped fetch(concatenateUrl, options);
+        // untyped p.then(res ->  {
+		// 	if (!res.ok) {
+      	// 		throw 'HTTP error! Status: ${res.status}';
+    	// 	}
+		// 	return res.text();
+        // }).then(data ->  {
+        //     onData(data);
+        // });
 
 		#end
 	}
