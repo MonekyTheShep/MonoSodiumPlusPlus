@@ -15,7 +15,6 @@ class HttpBuilder {
 	var params:Map<String, String>;
 	var header:Map<String, String>;
 	var postData:Null<String>;
-	var haxeHTTP:Http;
 
 	public function new() {
 		this.params = new Map<String, String>();
@@ -26,7 +25,7 @@ class HttpBuilder {
 		if (url.length == 0) throw "Can't have empty URL";
 
 		#if sys
-		haxeHTTP = new Http(url);
+		var haxeHTTP:Http = new Http(url);
 
 		for (paramName => paramValue in params) {
 			haxeHTTP.setParameter(paramName, paramValue);
@@ -62,16 +61,17 @@ class HttpBuilder {
 
 		#if js
 		// Build Params
-		var url = new URL(url);
+		var parseUrl = new URL(url);
 		
  		for (paramName => paramValue in params) {
-			url.searchParams.append(paramName, paramValue);
+			parseUrl.searchParams.append(paramName, paramValue);
 		}
 
 		/**
 			Build Headers with JS Header
 			https://api.haxe.org/js/html/Headers.html
 		**/ 
+
 		var initialHeaders:Array<Array<String>> = [["User-Agent", Constants.DEFAULT_USER_AGENT], ["Accept", "application/json"]];
 		var buildHeaders:Headers = new Headers(initialHeaders);
 
@@ -88,7 +88,7 @@ class HttpBuilder {
 		}
 
 		if (postData != null  && (method == Patch)) {
-			options.body = (untyped JSON).stringify(postData);
+			options.body = postData;
 			buildHeaders.append("Content-Type", "application/json");
 		}
 
@@ -101,7 +101,7 @@ class HttpBuilder {
 			https://api.haxe.org/js/lib/Promise.html
 		**/ 
 		
-		js.Browser.window.fetch(url.href, options).then(res ->  {
+		js.Browser.window.fetch(parseUrl.href, options).then(res ->  {
 			if (!res.ok) {
       			onError('HTTP error! Status: ${res.status}'); 
     		}
