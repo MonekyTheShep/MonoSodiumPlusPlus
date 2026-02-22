@@ -36,6 +36,8 @@ class EndPoint {
         
         var httpBuilder:HttpBuilder = new HttpBuilder();
 
+        if (monosodium.verboseMode) Utility.verboseTrace('HTTP Method: ' + request.method);
+
         if (monosodium.verboseMode) Utility.verboseTrace('Setting User Agent: ' + Constants.DEFAULT_USER_AGENT);
         httpBuilder.setHeader("User-Agent", Constants.DEFAULT_USER_AGENT);
         

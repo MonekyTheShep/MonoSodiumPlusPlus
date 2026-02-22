@@ -12,7 +12,7 @@ enum abstract Routes(String) from String to String {
         return '/posts/${id}.json';
     }
 
-    // Artist endpoints
+    // Tag endpoints
 }
 
 

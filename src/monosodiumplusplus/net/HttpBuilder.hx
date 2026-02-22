@@ -48,9 +48,6 @@ class HttpBuilder {
 			onStatus(Std.string(status));
 		}
 
-
-		
-		trace(method);
 		var output:BytesOutput = new BytesOutput();
 		
 		haxeHTTP.customRequest(false, output, null, method);
