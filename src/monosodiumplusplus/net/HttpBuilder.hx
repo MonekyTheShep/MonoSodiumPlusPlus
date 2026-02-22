@@ -7,6 +7,7 @@ import haxe.Http;
 #if js
 import js.html.Headers;
 import js.html.RequestInit;
+import js.html.URLSearchParams;
 #end
 
 class HttpBuilder {
@@ -59,15 +60,12 @@ class HttpBuilder {
 		
 
 		#if js
-		// Builder Params
-		var queryParams:Array<String> = [];
+		// Build Params
+		var url = new URL(url);
+		
  		for (paramName => paramValue in params) {
-			queryParams.push(paramName + "=" + StringTools.urlEncode(paramValue));
+			url.searchParams.append(paramName, paramValue);
 		}
-
-		var queryString:String = queryParams.join("&");
-
-		var concatenateUrl:String = url + ((queryString.length > 0) ? '?$queryString' : '');
 
 		/**
 			Build Headers with JS Header
