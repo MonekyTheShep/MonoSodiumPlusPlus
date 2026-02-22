@@ -1,14 +1,17 @@
 package monosodiumplusplus.net;
 
-import haxe.io.BytesOutput;
 import haxe.http.HttpMethod;
+#if sys
+import haxe.io.BytesOutput;
 import haxe.Http;
+#end
 
 #if js
 import js.html.Headers;
 import js.html.URL;
 import js.html.RequestInit;
 import js.html.URLSearchParams;
+import js.Browser;
 #end
 
 // TODO: Implement better Status and Error handling
@@ -36,15 +39,15 @@ class HttpBuilder {
 			haxeHTTP.setHeader(headerName, headerValue);
 		}
 
-		if (postData != null && (method == Patch)) {
+		if (postData != null && (method == Patch || method == Put || method == Post)) {
 			haxeHTTP.setPostData(postData);
 		}
 
-		haxeHTTP.onError = function(err:Dynamic) {
+		haxeHTTP.onError = (err:String) -> {
 			onError(err);
 		}
 
-		haxeHTTP.onStatus = function(status:Int) {
+		haxeHTTP.onStatus = (status:Int) -> {
 			onStatus(Std.string(status));
 		}
 
@@ -86,7 +89,7 @@ class HttpBuilder {
 			options.headers = buildHeaders
 		}
 
-		if (postData != null  && (method == Patch)) {
+		if (postData != null  && (method == Patch || method == Put || method == Post)) {
 			options.body = postData;
 			buildHeaders.append("Content-Type", "application/json");
 		}
@@ -97,7 +100,8 @@ class HttpBuilder {
 			https://api.haxe.org/js/lib/Promise.html
 		**/ 
 		
-		js.Browser.window.fetch(parseUrl.href, options).then(res ->  {
+		
+		Browser.window.fetch(parseUrl.href, options).then(res ->  {
 			if (!res.ok) {
       			onError('HTTP error! Status: ${res.status}'); 
     		}
