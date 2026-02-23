@@ -4,7 +4,6 @@ import monosodiumplusplus.net.endpoint.RequestApi;
 
 import monosodiumplusplus.MonoSodiumPlusPlus;
 
-// should i make it handle http?
 class EndPoint {
     var monosodium:MonoSodiumPlusPlus;
     var requestApi:RequestApi;
