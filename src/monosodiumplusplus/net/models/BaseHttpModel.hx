@@ -1,5 +1,7 @@
 package monosodiumplusplus.net.models;
 
+import haxe.Json;
+
 class BaseHttpModel {
     public var name:String;
     public var value:String;
@@ -9,7 +11,7 @@ class BaseHttpModel {
         this.value = value;
     }
 
-	@:to public function toString():{name: String, value: String} {
-		return {name: name, value: value};
+	@:to public function toString():String {
+		return Json.stringify({name: name, value: value});
 	}
 }
