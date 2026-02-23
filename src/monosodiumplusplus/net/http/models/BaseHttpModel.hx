@@ -1,4 +1,4 @@
-package monosodiumplusplus.net.models;
+package monosodiumplusplus.net.http.models;
 
 import haxe.Json;
 

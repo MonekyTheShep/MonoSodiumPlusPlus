@@ -1,6 +1,6 @@
 package monosodiumplusplus.endpoints.posts;
 
-import monosodiumplusplus.net.EndPointRequestApi;
+import monosodiumplusplus.net.endpoint.Request;
 import monosodiumplusplus.endpoints.posts.schemas.PostsSchema;
 import haxe.Json;
 
@@ -29,13 +29,13 @@ class RandomPost extends BasePost {
 
 	    if (this.monosodium.verboseMode) Utility.verboseTrace('Fetching Random Post');
 
-        var request:EndPointRequest = {
+        var endpointRequest:Request = {
             url: url,
             params: buildParams(),
             method: Get
         };
 
-        requestApi.request(request, data -> {
+        requestApi.request(endpointRequest, data -> {
             try {
                 var postData:PostSchema = Json.parse(data);
                 // return data if it isnt null

@@ -1,8 +1,8 @@
-package monosodiumplusplus.net;
+package monosodiumplusplus.net.http;
 
 
-import monosodiumplusplus.net.models.Header;
-import monosodiumplusplus.net.models.Param;
+import monosodiumplusplus.net.http.models.Header;
+import monosodiumplusplus.net.http.models.Param;
 
 import haxe.http.HttpMethod;
 #if sys

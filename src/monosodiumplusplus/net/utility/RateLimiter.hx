@@ -1,4 +1,4 @@
-package monosodiumplusplus.net;
+package monosodiumplusplus.net.utility;
 
 import haxe.Timer;
 

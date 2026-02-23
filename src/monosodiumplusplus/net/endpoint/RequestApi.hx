@@ -1,30 +1,24 @@
-package monosodiumplusplus.net;
+package monosodiumplusplus.net.endpoint;
 
 import haxe.http.HttpMethod;
 import haxe.io.Bytes;
 import haxe.crypto.Base64;
 import haxe.Json;
 
-typedef EndPointRequest = {
-    var url:String;
-    var method:HttpMethod;
-    var ?params:Map<String, String>;
-    var ?endPointData:String;
-}
+import monosodiumplusplus.net.http.HttpBuilder;
 
-
-class EndPointRequestApi {
+class RequestApi {
     var monosodium:MonoSodiumPlusPlus;
 
     public function new(monosodium:MonoSodiumPlusPlus) {
         this.monosodium = monosodium;
     }
 
-    public function request(request:EndPointRequest, onSuccess:String->Void, onError:String->Void):Void {
+    public function request(request:Request, onSuccess:String->Void, onError:String->Void):Void {
         monosodium.rateLimiter.enqueue(CALL(() -> executeRequest(request, onSuccess, onError)));
     }
 
-    public function executeRequest(request:EndPointRequest, onSuccess:String->Void, onError:String->Void):Void {
+    public function executeRequest(request:Request, onSuccess:String->Void, onError:String->Void):Void {
         if (request.url.length == 0) throw "Can't have empty URL.";
         if (request.method == null) throw "Can't have empty Method.";
         

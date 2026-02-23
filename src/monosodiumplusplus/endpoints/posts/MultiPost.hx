@@ -1,6 +1,6 @@
 package monosodiumplusplus.endpoints.posts;
 
-import monosodiumplusplus.net.EndPointRequestApi;
+import monosodiumplusplus.net.endpoint.Request;
 import monosodiumplusplus.endpoints.posts.schemas.PostsSchema;
 import haxe.Json;
 
@@ -58,13 +58,13 @@ class MultiPost extends BasePost {
         limit = postLimit;
         page = pageNumber;
 
-        var request:EndPointRequest = {
+        var endpointRequest:Request = {
             url: url,
             params: buildParams(),
             method: Get
         };
 
-        requestApi.request(request, data -> {
+        requestApi.request(endpointRequest, data -> {
             try {
                 var postData:MultiPostSchema = Json.parse(data);
                 // return data if it isnt null

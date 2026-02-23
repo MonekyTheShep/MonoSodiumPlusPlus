@@ -4,7 +4,7 @@ package monosodiumplusplus;
 import monosodiumplusplus.endpoints.posts.RandomPost;
 import monosodiumplusplus.endpoints.posts.SinglePost;
 import monosodiumplusplus.endpoints.posts.MultiPost;
-import monosodiumplusplus.net.RateLimiter;
+import monosodiumplusplus.net.utility.RateLimiter;
 
 /**
 * Mirrors for the E621/E926 wrapper

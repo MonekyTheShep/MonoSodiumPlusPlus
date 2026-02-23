@@ -1,9 +1,10 @@
 package monosodiumplusplus.endpoints.posts;
 
+import monosodiumplusplus.net.endpoint.Request;
 import monosodiumplusplus.endpoints.posts.schemas.PostsSchema;
 import haxe.Json;
 import monosodiumplusplus.endpoints.base.EndPoint;
-import monosodiumplusplus.net.EndPointRequestApi;
+import monosodiumplusplus.net.endpoint.Request;
 
 /**
  * Post endpoint
@@ -25,13 +26,13 @@ class SinglePost extends EndPoint {
 
 		var params:Map<String, String> = ["id" => Std.string(id)];
 
-		var request:EndPointRequest = {
+		var endPointRequest:Request = {
 			url: url,
 			params: params,
 			method: Get
 		};
 
-		requestApi.request(request, data -> {
+		requestApi.request(endPointRequest, data -> {
 			try {
 				var postData:PostSchema = Json.parse(data);
 				// return data if it isnt null
@@ -65,14 +66,14 @@ class SinglePost extends EndPoint {
 
 		var params:Map<String, String> = ["id" => Std.string(id)];
 
-		var request:EndPointRequest = {
+		var endpointRequest:Request = {
 			url: url,
 			params: params,
 			method: Patch,
 			endPointData: Json.stringify(editPostSchema)
 		};
 
-		requestApi.executeRequest(request, data -> {
+		requestApi.executeRequest(endpointRequest, data -> {
 			try {
 				var postData:PostSchema = Json.parse(data);
 				// return data if it isnt null
