@@ -18,7 +18,7 @@ class Utility {
 
 	public static function censorString(string:String):String {
 		if (string.length <= 1) return "*";
-		var mask = StringTools.rpad(string.charAt(0), "*", string.substr(1).length);
+		var mask = StringTools.rpad(string.charAt(0), "*", string.length);
 		return mask;	
 	}
 }
