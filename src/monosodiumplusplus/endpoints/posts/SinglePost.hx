@@ -21,14 +21,12 @@ class SinglePost extends EndPoint {
 			throw "Invalid ID";
 		final url:String = monosodium.getUrl() + Routes.PostById(Std.string(id));
 
-		if (this.monosodium.verboseMode)
-			Utility.verboseTrace('Fetching Single Post');
-
 		var params:Map<String, String> = ["id" => Std.string(id)];
 
 		var endPointRequest:Request = {
 			url: url,
 			params: params,
+			verboseMessage: 'Fetching Single Post',
 			method: Get
 		};
 
@@ -61,16 +59,14 @@ class SinglePost extends EndPoint {
 
 		final url:String = monosodium.getUrl() + Routes.PostById(Std.string(id));
 
-		if (this.monosodium.verboseMode)
-			Utility.verboseTrace('Editing Single Post');
-
 		var params:Map<String, String> = ["id" => Std.string(id)];
 
 		var endpointRequest:Request = {
 			url: url,
 			params: params,
+			verboseMessage: 'Fetching Single Post',
 			method: Patch,
-			endPointData: Json.stringify(editPostSchema)
+			body: Json.stringify(editPostSchema)
 		};
 
 		requestApi.executeRequest(endpointRequest, data -> {

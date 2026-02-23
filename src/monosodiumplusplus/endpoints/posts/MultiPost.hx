@@ -52,14 +52,12 @@ class MultiPost extends BasePost {
 
     public function search(pageNumber:Int, postLimit:Int, onSuccess:MultiPostSchema->Void, onError:String->Void):Void {
         final url:String = monosodium.getUrl() + Routes.Posts;
-
-        if (this.monosodium.verboseMode) Utility.verboseTrace('Fetching Multiple Posts');
-
         limit = postLimit;
         page = pageNumber;
 
         var endpointRequest:Request = {
             url: url,
+            verboseMessage: 'Fetching Multiple Posts',
             params: buildParams(),
             method: Get
         };

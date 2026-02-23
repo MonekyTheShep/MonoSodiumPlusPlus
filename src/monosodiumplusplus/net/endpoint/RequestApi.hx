@@ -27,7 +27,7 @@ class RequestApi {
         var parseAuth:Null<String> = null;
         if (monosodium.username != null && monosodium.api_token != null) parseAuth = (monosodium.username + ' : ' + Utility.censorString(monosodium.api_token));
         
-        if (monosodium.verboseMode) verboseTrace(request.method, Constants.DEFAULT_USER_AGENT, parseAuth, request.params);
+        if (monosodium.verboseMode) verboseTrace(request.verboseMessage, request.method, Constants.DEFAULT_USER_AGENT, parseAuth, request.params);
 
         #if !js
         httpBuilder.setHeader("User-Agent", Constants.DEFAULT_USER_AGENT);
@@ -39,8 +39,14 @@ class RequestApi {
             + ":" + monosodium.api_token)));
 		}
 
-        if (request.endPointData != null) {
-            httpBuilder.setPostData(request.endPointData);
+        if (request.body != null) {
+            httpBuilder.setPostData(request.body);
+        }
+
+        if (request.headers != null) { 
+            for (name => value in request.headers) {
+                httpBuilder.setHeader(name, value);
+            }    
         }
             
         if (request.params != null) { 
@@ -65,7 +71,8 @@ class RequestApi {
     }
 
      
-   function verboseTrace(method:HttpMethod, userAgent:String, auth:Null<String>, params:Map<String, String>) {
+   function verboseTrace(verboseMessage:String, method:HttpMethod, userAgent:String, auth:Null<String>, params:Map<String, String>) {
+        Utility.verboseTrace(verboseMessage);
         Utility.verboseTrace('Setting HTTP Method: ' + method);
         #if !js
         Utility.verboseTrace('Setting User Agent: ' + userAgent);

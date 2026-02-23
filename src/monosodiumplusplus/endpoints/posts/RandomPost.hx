@@ -27,10 +27,9 @@ class RandomPost extends BasePost {
 	public function search(onSuccess:PostSchema->Void, onError:String->Void):Void {
 		final url:String = monosodium.getUrl() + Routes.RandomPost;
 
-	    if (this.monosodium.verboseMode) Utility.verboseTrace('Fetching Random Post');
-
         var endpointRequest:Request = {
             url: url,
+            verboseMessage: 'Fetching Random Post',
             params: buildParams(),
             method: Get
         };
