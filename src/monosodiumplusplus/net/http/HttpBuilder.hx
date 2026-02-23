@@ -10,7 +10,7 @@ import haxe.io.BytesOutput;
 import haxe.Http;
 #end
 
-#if js
+#if (nodejs || js)
 import js.html.Headers;
 import js.html.URL;
 import js.html.RequestInit;
@@ -65,7 +65,7 @@ class HttpBuilder {
 		#end
 		
 
-		#if js
+		#if (nodejs || js)
 		// Build Params
 		var parseUrl:URL = new URL(url);
 		
@@ -105,7 +105,10 @@ class HttpBuilder {
 			https://api.haxe.org/js/lib/Promise.html
 		**/ 
 		
+
+
 		
+		#if (js && !nodejs)
 		Browser.window.fetch(parseUrl.href, options).then(res ->  {
 			if (!res.ok) {
       			onError('HTTP error! Status: ${Std.string(res.status)}'); 
@@ -118,6 +121,23 @@ class HttpBuilder {
         }).catchError(err -> {
 			onError(err);
 		});
+		#end
+
+		#if (node && !js)
+		final p = untyped fetch(parseUrl.href, options);
+
+		p.then(res ->  {
+			if (!res.ok) {
+      			onError('HTTP error! Status: ${Std.string(res.status)}'); 
+    		} else {
+				onStatus(Std.string(res.status));
+			}
+			return res.text();
+        }).then(data ->  {
+            onData(data);
+        });
+		#end
+		
 		#end
 	}
 
