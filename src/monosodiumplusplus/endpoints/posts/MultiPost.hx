@@ -64,7 +64,7 @@ class MultiPost extends BasePost {
             method: Get
         };
 
-        requestApi.executeRequest(request, data -> {
+        requestApi.request(request, data -> {
             try {
                 var postData:MultiPostSchema = Json.parse(data);
                 // return data if it isnt null

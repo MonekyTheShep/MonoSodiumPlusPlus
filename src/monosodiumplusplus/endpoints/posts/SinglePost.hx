@@ -31,7 +31,7 @@ class SinglePost extends EndPoint {
 			method: Get
 		};
 
-		requestApi.executeRequest(request, data -> {
+		requestApi.request(request, data -> {
 			try {
 				var postData:PostSchema = Json.parse(data);
 				// return data if it isnt null

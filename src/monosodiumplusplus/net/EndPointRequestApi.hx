@@ -20,15 +20,13 @@ class EndPointRequestApi {
         this.monosodium = monosodium;
     }
 
+    public function request(request:EndPointRequest, onSuccess:String->Void, onError:String->Void):Void {
+        monosodium.rateLimiter.enqueue(CALL(() -> executeRequest(request, onSuccess, onError)));
+    }
+
     public function executeRequest(request:EndPointRequest, onSuccess:String->Void, onError:String->Void):Void {
         if (request.url.length == 0) throw "Can't have empty URL.";
         if (request.method == null) throw "Can't have empty Method.";
-
-        var allowRequest:Float = monosodium.rateLimiter.allowRequest();
-        if (allowRequest != 0) {
-            onError('Rate limiter actived! Please slow down requests. Please wait $allowRequest seconds!');
-            return;
-        }
         
         var httpBuilder:HttpBuilder = new HttpBuilder();
 

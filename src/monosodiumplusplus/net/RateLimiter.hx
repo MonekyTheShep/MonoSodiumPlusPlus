@@ -1,19 +1,37 @@
 package monosodiumplusplus.net;
 
+import haxe.Timer;
+
+enum Task {
+    CALL(fun:Void->Void);
+}
 
 class RateLimiter {
     var rate:Int;
     var capacity:Int;
     var tokens:Float;
     var lastCheck:Float;
+    var queue: List<Task>;
+    var alive:Bool = false;
     
     public function new(rate:Int, capacity:Int) {
         this.rate = rate;
         this.capacity = capacity;
         this.tokens = capacity;
         this.lastCheck = haxe.Timer.stamp();
+        this.queue = new List();
     }
 
+    public function enqueue(task: Task):Void {
+        queue.add(task);
+        // If its not alive then start the chain of removing tasks
+        if (!alive) scheduleTasks();
+    }
+
+    function scheduleTasks():Void {
+        alive = true;
+        Timer.delay(allowRequestTick, 0);
+    }
 
     function refill():Void {
         // time currently in monotonic time
@@ -22,28 +40,50 @@ class RateLimiter {
         // find difference between now and last checked. so how much time has passed since last check
         var elapsed = now - lastCheck;
 
-        // work out number of tokens currently. It must be smaller than the max capacity
+        // work out number of tokens currently.
         var tokensEarned = elapsed * rate;
 
         if (tokensEarned > 0) {
-             // last checked time
+            // last checked time
             lastCheck = now;
+            // It must be smaller than the max capacity
             tokens = Math.min(capacity, tokens + tokensEarned);
         }
         
     }
 
-    public function allowRequest():Float {
+    function execute(task:Task) {
+        try {
+            switch task {
+                case CALL(fun):
+                    fun();
+                default:
+            }
+        } catch (err:Dynamic) {
+            trace('Task failed to execute with error: $err');
+        }
+    }
+
+    public function allowRequestTick():Void {
         refill();
 
-        // remove a token from the tocken bucket
-        if (tokens >= 1) {
-            tokens -= 1;
-            return 0;
+        // Remove a token and execute task.
+        while (tokens >= 1 && queue.length > 0) {
+            final task = queue.pop();
+            if (task != null) {
+                execute(task);
+                tokens -= 1;
+            }
         } 
 
-        var waitTime = (1 - tokens) / rate;
-        
-        return waitTime;
+        // If ran out of tokens and still tasks wait the amount of time to refill and then allow request again
+        if (queue.length > 0) {
+            var waitTime:Float = (1 - tokens) / rate;
+            Timer.delay(allowRequestTick, Std.int(waitTime * 1000));
+        } else {
+            // If theres no tasks left then alive false
+            alive = false;
+        }
+
     }
 }
