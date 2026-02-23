@@ -108,7 +108,7 @@ class HttpBuilder {
 		
 		Browser.window.fetch(parseUrl.href, options).then(res ->  {
 			if (!res.ok) {
-      			onError('HTTP error! Status: ${res.status}'); 
+      			onError('HTTP error! Status: ${Std.string(res.status)}'); 
     		} else {
 				onStatus(Std.string(res.status));
 			}
