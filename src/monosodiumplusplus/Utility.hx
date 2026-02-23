@@ -17,22 +17,8 @@ class Utility {
 	}
 
 	public static function censorString(string:String):String {
-		if (string.length == 0)
-			return "";
-
-        // if its 1 character just return *
-		if (string.length <= 1)
-			return "*";
-
-		var censor:StringBuf = new StringBuf();
-
-        // add the first char to the censor string
-		censor.add(string.charAt(0));
-
-        // add the rest as *
-		for (i in 1...string.length)
-			censor.add("*");
-
-		return censor.toString();
+		if (string.length <= 1) return "*";
+		var mask = StringTools.rpad(string.charAt(0), "*", string.substr(1).length);
+		return mask;	
 	}
 }
