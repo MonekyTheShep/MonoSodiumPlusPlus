@@ -40,13 +40,13 @@ class RateLimiter {
 
     function refill():Void {
         // time currently in monotonic time
-        var now = haxe.Timer.stamp();
+        var now:Float  = haxe.Timer.stamp();
 
         // find difference between now and last checked. so how much time has passed since last check
-        var elapsed = now - lastCheck;
+        var elapsed:Float = now - lastCheck;
 
         // work out number of tokens currently.
-        var tokensEarned = elapsed * rate;
+        var tokensEarned:Float = elapsed * rate;
 
         if (tokensEarned > 0) {
             // last checked time
