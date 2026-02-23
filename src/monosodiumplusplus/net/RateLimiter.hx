@@ -15,6 +15,9 @@ class RateLimiter {
     var alive:Bool = false;
     
     public function new(rate:Int, capacity:Int) {
+        if (rate == 0) throw("Invalid rate!");
+        if (capacity == 0) throw("Invalid capacity!");
+
         this.rate = rate;
         this.capacity = capacity;
         this.tokens = capacity;
@@ -55,9 +58,7 @@ class RateLimiter {
     function execute(task:Task) {
         try {
             switch task {
-                case CALL(fun):
-                    fun();
-                default:
+                case CALL(fun): fun();
             }
         } catch (err:Dynamic) {
             trace('Task failed to execute with error: $err');
@@ -68,7 +69,7 @@ class RateLimiter {
         refill();
 
         // Remove a token and execute task.
-        while (tokens >= 1 && queue.length > 0) {
+        while (tokens >= 1 && !queue.isEmpty()) {
             final task = queue.pop();
             if (task != null) {
                 execute(task);
@@ -76,8 +77,9 @@ class RateLimiter {
             }
         } 
 
-        // If ran out of tokens and still tasks wait the amount of time to refill and then allow request again
-        if (queue.length > 0) {
+        // If ran out of tokens and still tasks in queue wait the amount of time to refill and then allow request again
+        if (!queue.isEmpty()) {
+            trace("Rate limiter activated refilling tokens!");
             var waitTime:Float = (1 - tokens) / rate;
             Timer.delay(allowRequestTick, Std.int(waitTime * 1000));
         } else {
