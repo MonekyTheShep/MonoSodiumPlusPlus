@@ -17,7 +17,7 @@ class RateLimiter {
     public function new(rate:Int, capacity:Int) {
         if (rate == 0) throw("Invalid rate!");
         if (capacity == 0) throw("Invalid capacity!");
-
+ 
         this.rate = rate;
         this.capacity = capacity;
         this.tokens = capacity;

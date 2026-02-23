@@ -1,5 +1,9 @@
 package monosodiumplusplus.net;
 
+
+import monosodiumplusplus.net.models.Header;
+import monosodiumplusplus.net.models.Param;
+
 import haxe.http.HttpMethod;
 #if sys
 import haxe.io.BytesOutput;
@@ -16,13 +20,14 @@ import js.Browser;
 
 // TODO: Implement better Status and Error handling
 class HttpBuilder {
-	var params:Map<String, String>;
-	var header:Map<String, String>;
+	var params:Array<Param>;
+	var headers:Array<Header>;
+
 	var postData:Null<String>;
 
 	public function new() {
-		this.params = new Map<String, String>();
-		this.header = new Map<String, String>();
+		this.params = new Array<Param>();
+		this.headers = new Array<Header>();
 	}
 
 	public function customRequest(url:String, method:HttpMethod):Void {
@@ -31,12 +36,12 @@ class HttpBuilder {
 		#if sys
 		var haxeHTTP:Http = new Http(url);
 
-		for (paramName => paramValue in params) {
-			haxeHTTP.setParameter(paramName, paramValue);
+		for (param in params) {
+			haxeHTTP.setParameter(param.name, param.value);
 		}
 
-		for (headerName => headerValue in header) {
-			haxeHTTP.setHeader(headerName, headerValue);
+		for (header in headers) {
+			haxeHTTP.setHeader(header.name, header.value);
 		}
 
 		if (postData != null && (method == Patch || method == Put || method == Post)) {
@@ -64,8 +69,8 @@ class HttpBuilder {
 		// Build Params
 		var parseUrl:URL = new URL(url);
 		
- 		for (paramName => paramValue in params) {
-			parseUrl.searchParams.append(paramName, paramValue);
+ 		for (param in params) {
+			parseUrl.searchParams.append(param.name, param.value);
 		}
 
 		/**
@@ -76,8 +81,8 @@ class HttpBuilder {
 		var initialHeaders:Array<Array<String>> = [["Accept", "application/json"]];
 		var buildHeaders:Headers = new Headers(initialHeaders);
 
-		for (headerName => headerValue in header) {
-			buildHeaders.append(headerName, headerValue);
+		for (header in headers) {
+			buildHeaders.append(header.name, header.value);
 		}
 
 		/**
@@ -115,12 +120,12 @@ class HttpBuilder {
 	}
 
 	public function setParam(name:String, value:String):HttpBuilder {
-		this.params[name] = value;
+		params.push(new Param(name, value));
 		return this;
 	}
 
-	public function setHeader(header:String, value:String):HttpBuilder {
-		this.header[header] = value;
+	public function setHeader(name:String, value:String):HttpBuilder {
+		headers.push(new Header(name, value));
 		return this;
 	}
 
