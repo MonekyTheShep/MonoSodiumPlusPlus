@@ -35,8 +35,10 @@ class EndPointRequestApi {
         
         if (monosodium.verboseMode) verboseTrace(request.method, Constants.DEFAULT_USER_AGENT, parseAuth, request.params);
 
+        #if !js
         httpBuilder.setHeader("User-Agent", Constants.DEFAULT_USER_AGENT);
-        
+        #end 
+
         if (monosodium.username != null && monosodium.api_token != null) {
 			httpBuilder.setHeader("Authorization", "Basic " + 
             Base64.encode(Bytes.ofString(monosodium.username 
@@ -71,8 +73,9 @@ class EndPointRequestApi {
      
    function verboseTrace(method:HttpMethod, userAgent:String, auth:Null<String>, params:Map<String, String>) {
         Utility.verboseTrace('Setting HTTP Method: ' + method);
+        #if !js
         Utility.verboseTrace('Setting User Agent: ' + userAgent);
-
+        #end
         if (auth != null) Utility.verboseTrace('Setting Auth: ' + auth);
 
         if (Lambda.count(params) != 0) Utility.verboseTrace('Setting Params: ' + Json.stringify(params));
