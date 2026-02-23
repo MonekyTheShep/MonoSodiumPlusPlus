@@ -135,6 +135,10 @@ class HttpBuilder {
         }).then(data ->  {
             onData(data);
         });
+
+		untyped p["catch"](err -> {
+			onError(err);
+		});
 		#end
 		
 		#end
