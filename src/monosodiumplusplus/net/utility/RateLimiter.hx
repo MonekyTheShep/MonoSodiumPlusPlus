@@ -11,7 +11,7 @@ class RateLimiter {
     var capacity:Int;
     var tokens:Float;
     var lastCheck:Float;
-    var queue: List<Task>;
+    var queue: Array<Task>;
     var alive:Bool = false;
     var monosodium:MonoSodiumPlusPlus;
     
@@ -23,12 +23,12 @@ class RateLimiter {
         this.capacity = capacity;
         this.tokens = capacity;
         this.lastCheck = haxe.Timer.stamp();
-        this.queue = new List();
+        this.queue = new Array<Task>();
         this.monosodium = monosodium;
     }
 
     public function enqueue(task: Task):Void {
-        queue.add(task);
+        queue.push(task);
         // If its not alive then start the chain of removing tasks
         if (!alive) scheduleTasks();
     }
@@ -70,9 +70,9 @@ class RateLimiter {
     public function allowRequestTick():Void {
         refill();
 
-        // Remove a token and execute task.
-        while (tokens > 0 && !queue.isEmpty()) {
-            final task = queue.pop();
+        // Remove a token and execute task FIFO.
+        while (tokens > 0 && queue.length > 0) {
+            final task = queue.shift();
             if (task != null) {
                 execute(task);
                 tokens -= 1;
@@ -80,7 +80,7 @@ class RateLimiter {
         } 
 
         // If ran out of tokens and still tasks in queue wait the amount of time to refill and then allow request again
-        if (!queue.isEmpty()) {
+        if (queue.length > 0) {
             if (monosodium.verboseMode) Utility.verboseTrace('Rate limiter activated refilling tokens!');
             var waitTime:Float = (1 - tokens) / rate;
             Timer.delay(allowRequestTick, Std.int(waitTime * 1000));
