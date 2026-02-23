@@ -1,6 +1,5 @@
 package monosodiumplusplus.endpoints.posts;
 
-import monosodiumplusplus.net.endpoint.Request;
 import monosodiumplusplus.endpoints.posts.schemas.PostsSchema;
 import haxe.Json;
 import monosodiumplusplus.endpoints.base.EndPoint;
