@@ -78,7 +78,7 @@ class HttpBuilder {
 			https://api.haxe.org/js/html/Headers.html
 		**/ 
 
-		var initialHeaders:Array<Array<String>> = [["Accept", "application/json"]];
+		var initialHeaders:Array<Array<String>> = [["Accept", "application/json"], ["User-Agent", Constants.DEFAULT_USER_AGENT]];
 		var buildHeaders:Headers = new Headers(initialHeaders);
 
 		for (header in headers) {
@@ -105,10 +105,7 @@ class HttpBuilder {
 			https://api.haxe.org/js/lib/Promise.html
 		**/ 
 		
-
-
-		
-		#if (js && !nodejs)
+		#if (!nodejs)
 		Browser.window.fetch(parseUrl.href, options).then(res ->  {
 			if (!res.ok) {
       			onError('HTTP error! Status: ${Std.string(res.status)}'); 
@@ -123,7 +120,9 @@ class HttpBuilder {
 		});
 		#end
 
-		#if (node && !js)
+		trace(parseUrl.href);
+
+		#if (nodejs)
 		final p = untyped fetch(parseUrl.href, options);
 
 		p.then(res ->  {

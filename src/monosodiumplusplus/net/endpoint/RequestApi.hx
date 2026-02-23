@@ -29,7 +29,7 @@ class RequestApi {
         
         if (monosodium.verboseMode) verboseTrace(request.verboseMessage, request.method, Constants.DEFAULT_USER_AGENT, parseAuth, request.params);
 
-        #if !js
+        #if (sys || nodejs)
         httpBuilder.setHeader("User-Agent", Constants.DEFAULT_USER_AGENT);
         #end 
 
@@ -74,7 +74,7 @@ class RequestApi {
    function verboseTrace(verboseMessage:String, method:HttpMethod, userAgent:String, auth:Null<String>, params:Map<String, String>) {
         Utility.verboseTrace(verboseMessage);
         Utility.verboseTrace('Setting HTTP Method: ' + method);
-        #if !js
+        #if (sys || nodejs)
         Utility.verboseTrace('Setting User Agent: ' + userAgent);
         #end
         if (auth != null) Utility.verboseTrace('Setting Auth: ' + auth);
