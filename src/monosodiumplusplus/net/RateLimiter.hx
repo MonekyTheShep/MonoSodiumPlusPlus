@@ -69,7 +69,7 @@ class RateLimiter {
         refill();
 
         // Remove a token and execute task.
-        while (tokens >= 1 && !queue.isEmpty()) {
+        while (tokens > 0 && !queue.isEmpty()) {
             final task = queue.pop();
             if (task != null) {
                 execute(task);
