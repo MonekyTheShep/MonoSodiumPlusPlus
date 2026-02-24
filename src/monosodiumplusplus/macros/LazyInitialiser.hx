@@ -62,7 +62,7 @@ class LazyInitialiser {
 								ret: type,
 								expr: macro {
 									if (this.$backendField == null) {
-										this.$backendField = new $typePath(this);
+										this.$backendField = new $typePath(this, requestApi);
 									}
 									return this.$backendField;
 								}

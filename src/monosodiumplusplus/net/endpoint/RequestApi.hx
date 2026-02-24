@@ -1,5 +1,6 @@
 package monosodiumplusplus.net.endpoint;
 
+import monosodiumplusplus.net.utility.RateLimiter;
 import haxe.http.HttpMethod;
 import haxe.io.Bytes;
 import haxe.crypto.Base64;
@@ -9,13 +10,15 @@ import monosodiumplusplus.net.http.HttpBuilder;
 
 class RequestApi {
     var monosodium:MonoSodiumPlusPlus;
+    public var rateLimiter:RateLimiter;
 
     public function new(monosodium:MonoSodiumPlusPlus) {
         this.monosodium = monosodium;
+        this.rateLimiter = new RateLimiter(1,1,monosodium);
     }
 
     public function request(request:Request, onSuccess:String->Void, onError:String->Void):Void {
-        monosodium.rateLimiter.enqueue(CALL(() -> executeRequest(request, onSuccess, onError)));
+        rateLimiter.enqueue(CALL(() -> executeRequest(request, onSuccess, onError)));
     }
 
     public function executeRequest(request:Request, onSuccess:String->Void, onError:String->Void):Void {

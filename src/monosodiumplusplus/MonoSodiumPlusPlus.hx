@@ -1,6 +1,7 @@
 package monosodiumplusplus;
 
 
+import monosodiumplusplus.net.endpoint.RequestApi;
 import monosodiumplusplus.endpoints.posts.RandomPost;
 import monosodiumplusplus.endpoints.posts.SinglePost;
 import monosodiumplusplus.endpoints.posts.MultiPost;
@@ -25,7 +26,7 @@ class MonoSodiumPlusPlus {
     public var username:String;
     public var api_token:String;
     var monsodiumType:MonosodiumFlavor;
-    public var rateLimiter(default, null):RateLimiter;
+    var requestApi:RequestApi;
 
     @:lazyInitialise public var posts:MultiPost;
     @:lazyInitialise public var post:SinglePost;
@@ -39,7 +40,7 @@ class MonoSodiumPlusPlus {
 
     public function new(?monosodiumType:MonosodiumFlavor = MonosodiumFlavor.E926) {
         this.monsodiumType = monosodiumType;
-        this.rateLimiter = new RateLimiter(1, 1, this);
+        this.requestApi = new RequestApi(this);
     }
     
     /**
