@@ -6,7 +6,8 @@ class Utility {
 	@:noUsing public inline static function verboseTrace(message:Dynamic, ?posInfos:PosInfos):Void {
 		final str:String = '[  monosodiumplusplus  |    VERBOSE    ] $message';
 		#if js
-		js.Browser.console.log(str);
+		if (js.Syntax.typeof(untyped console) != "undefined" && (untyped console).log != null) 
+			(untyped console).log(str);
 		#elseif lua
 		untyped __define_feature__("use._hx_print", _hx_print(str));
 		#elseif sys
