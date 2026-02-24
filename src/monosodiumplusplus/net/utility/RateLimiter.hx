@@ -35,7 +35,7 @@ class RateLimiter {
 
     function scheduleTasks():Void {
         alive = true;
-        Timer.delay(allowRequestTick, 0);
+        Timer.delay(taskTick, 0);
     }
 
     function refill():Void {
@@ -67,7 +67,7 @@ class RateLimiter {
         }
     }
 
-    public function allowRequestTick():Void {
+    public function taskTick():Void {
         refill();
 
         // Remove a token and execute task FIFO.
@@ -83,7 +83,7 @@ class RateLimiter {
         if (queue.length > 0) {
             if (monosodium.verboseMode) Utility.verboseTrace('Rate limiter activated refilling tokens!');
             var waitTime:Float = (1 - tokens) / rate;
-            Timer.delay(allowRequestTick, Std.int(waitTime * 1000));
+            Timer.delay(taskTick, Std.int(waitTime * 1000));
         } else {
             // If theres no tasks left then alive false
             alive = false;
