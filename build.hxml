@@ -7,5 +7,5 @@
 # Main entry point
 -main Main
 
-# Haxe target
+# C++ target
 -cpp build/cpp

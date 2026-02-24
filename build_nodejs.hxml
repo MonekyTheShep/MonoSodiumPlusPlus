@@ -1,0 +1,14 @@
+# Copy Example Usage
+-cp "ExampleUsage"
+
+# Library Source folder
+-cp src
+
+#Include Libraries
+-lib hxnodejs
+
+# Main entry point
+-main Main
+
+# JS Target
+-js build/js/out.js
