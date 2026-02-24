@@ -8,11 +8,22 @@ import monosodiumplusplus.MonoSodiumPlusPlus;
 
 class EndPoint {
 	var monosodium:MonoSodiumPlusPlus;
-	var requestApi:RequestApi;
+
+	private var _requestApi:RequestApi;
+
+	// Lazy initialise the request api so only one instance exists between endpoints.
+	var requestApi(get, never):RequestApi;
+
+	function get_requestApi():RequestApi {
+		if (_requestApi == null) {
+			_requestApi = new RequestApi(monosodium);
+		}
+
+		return _requestApi;
+	}
 
 	public function new(monosodium:MonoSodiumPlusPlus) {
 		this.monosodium = monosodium;
-		this.requestApi = new RequestApi(monosodium);
 	}
 
 	function buildParams():Map<String, String> {
