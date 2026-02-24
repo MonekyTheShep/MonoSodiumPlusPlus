@@ -105,7 +105,7 @@ class HttpBuilder {
 			Uses promises to return data.
 			https://api.haxe.org/js/lib/Promise.html
 		**/ 
-		
+			
 		#if (!nodejs)
 		Browser.window.fetch(parseUrl.href, options).then(res ->  {
 			if (!res.ok) {
