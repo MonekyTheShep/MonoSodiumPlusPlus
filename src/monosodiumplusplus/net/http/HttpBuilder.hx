@@ -120,8 +120,6 @@ class HttpBuilder {
 		});
 		#end
 
-		trace(parseUrl.href);
-
 		#if (nodejs)
 		final p = untyped fetch(parseUrl.href, options);
 
