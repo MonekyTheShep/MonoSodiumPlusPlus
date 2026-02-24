@@ -8,7 +8,7 @@ import js.html.Response;
 #end
 
 #if js
-// Tell haxe to output the function as fetch in the output code
+// Native rewrites the function extern field name to "fetch".
 @:native("fetch")
 extern function fetch(url:String, ?init:RequestInit):Promise<Response>;
 #end
