@@ -62,18 +62,8 @@ class MultiPost extends BasePost {
             method: Get
         };
 
-        requestApi.request(endpointRequest, data -> {
-            try {
-                var postData:MultiPostSchema = Json.parse(data);
-                // return data if it isnt null
-                onSuccess(postData);
-            } 
-            catch (err:Dynamic){
-                onError('Failed to parse JSON!');
-            }
-        }, err -> {
-            onError('Failed to connect to HTTP url! ${err}');
-        });
-
+        requestApi.request(endpointRequest, 
+        data -> handleResponse(data, onSuccess, onError), 
+        err -> handleError(err, onError));
     }
 }

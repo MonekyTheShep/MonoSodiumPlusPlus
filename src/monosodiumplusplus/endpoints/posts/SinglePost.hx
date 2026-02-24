@@ -22,24 +22,17 @@ class SinglePost extends EndPoint {
 
 		var params:Map<String, String> = ["id" => Std.string(id)];
 
-		var endPointRequest:Request = {
+		var endpointRequest:Request = {
 			url: url,
 			params: params,
 			verboseMessage: 'Fetching Single Post',
 			method: Get
 		};
 
-		requestApi.request(endPointRequest, data -> {
-			try {
-				var postData:PostSchema = Json.parse(data);
-				// return data if it isnt null
-				onSuccess(postData);
-			} catch (err:Dynamic) {
-				onError('Failed to parse JSON!');
-			}
-		}, err -> {
-			onError('Failed to connect to HTTP url! ${err}');
-		});
+		
+        requestApi.request(endpointRequest, 
+        data -> handleResponse(data, onSuccess, onError), 
+        err -> handleError(err, onError));
 	}
 
 	/**
@@ -68,16 +61,8 @@ class SinglePost extends EndPoint {
 			body: Json.stringify(editPostSchema)
 		};
 
-		requestApi.executeRequest(endpointRequest, data -> {
-			try {
-				var postData:PostSchema = Json.parse(data);
-				// return data if it isnt null
-				onSuccess(postData);
-			} catch (err:Dynamic) {
-				onError('Failed to parse JSON!');
-			}
-		}, err -> {
-			onError('Failed to connect to HTTP url! ${err}');
-		});
+        requestApi.request(endpointRequest, 
+        data -> handleResponse(data, onSuccess, onError), 
+        err -> handleError(err, onError));
 	}
 }
