@@ -4,6 +4,8 @@ import haxe.Json;
 import monosodiumplusplus.net.endpoint.RequestApi;
 import monosodiumplusplus.MonoSodiumPlusPlus;
 
+@:autoBuild(monosodiumplusplus.macros.RequestMacro.build())
+
 class EndPoint {
 	var monosodium:MonoSodiumPlusPlus;
 	var requestApi:RequestApi;

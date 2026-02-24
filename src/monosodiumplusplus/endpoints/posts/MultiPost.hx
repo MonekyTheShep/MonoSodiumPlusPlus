@@ -50,6 +50,7 @@ class MultiPost extends BasePost {
     * @param onError Callback function that receives the error message
     */
 
+    @:executeRequestApi
     public function search(pageNumber:Int, postLimit:Int, onSuccess:MultiPostSchema->Void, onError:String->Void):Void {
         final url:String = monosodium.getUrl() + Routes.Posts;
         limit = postLimit;
@@ -62,8 +63,5 @@ class MultiPost extends BasePost {
             method: Get
         };
 
-        requestApi.request(endpointRequest, 
-        data -> handleResponse(data, onSuccess, onError), 
-        err -> handleError(err, onError));
     }
 }

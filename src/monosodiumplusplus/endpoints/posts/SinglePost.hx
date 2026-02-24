@@ -8,13 +8,17 @@ import monosodiumplusplus.net.endpoint.Request;
 /**
  * Post endpoint
  */
+
 class SinglePost extends EndPoint {
+
 	/**
 	 * Search Post EndPoint
 	 * @param id The post's ID you want to search
 	 * @param onSuccess Callback function that receives the PostSchema data
 	 * @param onError Callback function that receives the error message
 	 */
+
+	@:executeRequestApi
 	public function search(id:Int, onSuccess:PostSchema->Void, onError:String->Void):Void {
 		if (id < 0)
 			throw "Invalid ID";
@@ -29,10 +33,6 @@ class SinglePost extends EndPoint {
 			method: Get
 		};
 
-		
-        requestApi.request(endpointRequest, 
-        data -> handleResponse(data, onSuccess, onError), 
-        err -> handleError(err, onError));
 	}
 
 	/**
@@ -42,6 +42,7 @@ class SinglePost extends EndPoint {
 	 * @param onSuccess Callback function that receives the PostSchema data
 	 * @param onError Callback function that receives the error message
 	 */
+	@:executeRequestApi
 	public function edit(id:Int, editPostSchema:EditPost, onSuccess:PostSchema->Void, onError:String->Void):Void {
 		if (id < 0)
 			throw "Invalid ID";
@@ -60,9 +61,5 @@ class SinglePost extends EndPoint {
 			method: Patch,
 			body: Json.stringify(editPostSchema)
 		};
-
-        requestApi.request(endpointRequest, 
-        data -> handleResponse(data, onSuccess, onError), 
-        err -> handleError(err, onError));
 	}
 }

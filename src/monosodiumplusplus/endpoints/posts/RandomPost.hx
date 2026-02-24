@@ -24,6 +24,7 @@ class RandomPost extends BasePost {
     * @param onError Callback function that receives the error message
     */
 
+    @:executeRequestApi
 	public function search(onSuccess:PostSchema->Void, onError:String->Void):Void {
 		final url:String = monosodium.getUrl() + Routes.RandomPost;
 
@@ -33,11 +34,6 @@ class RandomPost extends BasePost {
             params: buildParams(),
             method: Get
         };
-
-       
-        requestApi.request(endpointRequest, 
-        data -> handleResponse(data, onSuccess, onError), 
-        err -> handleError(err, onError));
 
 	}
 }
