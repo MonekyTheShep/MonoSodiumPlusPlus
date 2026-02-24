@@ -11,6 +11,7 @@ import haxe.Http;
 #end
 
 #if (nodejs || js)
+import monosodiumplusplus.net.http.Fetch;
 import js.html.Headers;
 import js.html.URL;
 import js.html.RequestInit;
@@ -121,9 +122,7 @@ class HttpBuilder {
 		#end
 
 		#if (nodejs)
-		final p = untyped fetch(parseUrl.href, options);
-
-		p.then(res ->  {
+		fetch(parseUrl.href, options).then(res ->  {
 			if (!res.ok) {
       			onError('HTTP error! Status: ${Std.string(res.status)}'); 
     		} else {
@@ -132,9 +131,7 @@ class HttpBuilder {
 			return res.text();
         }).then(data ->  {
             onData(data);
-        });
-
-		untyped p["catch"](err -> {
+        }).catchError(err -> {
 			onError(err);
 		});
 		#end
