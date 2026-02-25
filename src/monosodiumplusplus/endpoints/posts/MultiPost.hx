@@ -32,21 +32,18 @@ class MultiPost extends EndPoint {
         }
         
         final url:String = monosodium.getUrl() + Routes.Posts;
+        var paramLimit = Std.string(multiPostQuery.limit);
+        var paramPage = Std.string(multiPostQuery.page);
 
-        var params:Map<String, String> = new Map<String, String>();
-
-        params["limit"] = Std.string(multiPostQuery.limit);
-        params["page"] = Std.string(multiPostQuery.page);
-
-         if (multiPostQuery.tags.length > 0) {
-            var combineTags:String = multiPostQuery.tags.join(" ");
-            params["tags"] = combineTags;
+        var combineTags:String = "";
+        if (multiPostQuery.tags.length > 0) {
+            combineTags = multiPostQuery.tags.join(" ");
         }
 
         var endpointRequest:Request = {
             url: url,
             verboseMessage: 'Fetching Multiple Posts',
-            params: params,
+            params: {limit : paramLimit, page: paramPage, tags: combineTags},
             method: Get
         };
 

@@ -24,11 +24,9 @@ class SinglePost extends EndPoint {
 			throw new haxe.Exception("Invalid ID");
 		final url:String = monosodium.getUrl() + Routes.PostById(Std.string(id));
 
-		var params:Map<String, String> = ["id" => Std.string(id)];
-
 		var endpointRequest:Request = {
 			url: url,
-			params: params,
+			params: {id: Std.string(id)},
 			verboseMessage: 'Fetching Single Post',
 			method: Get
 		};
@@ -53,11 +51,9 @@ class SinglePost extends EndPoint {
 
 		final url:String = monosodium.getUrl() + Routes.PostById(Std.string(id));
 
-		var params:Map<String, String> = ["id" => Std.string(id)];
-
 		var endpointRequest:Request = {
 			url: url,
-			params: params,
+			params: {id: Std.string(id)},
 			verboseMessage: 'Fetching Single Post',
 			method: Patch,
 			body: Json.stringify(editPost)

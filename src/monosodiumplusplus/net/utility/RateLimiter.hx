@@ -58,13 +58,16 @@ class RateLimiter {
     }
 
     function execute(task:Task) {
-        try {
-            switch task {
+        switch task {
                 case CALL(fun): fun();
-            }
-        } catch (err:Dynamic) {
-            trace('Task failed to execute with error: $err');
         }
+        // try {
+        //     switch task {
+        //         case CALL(fun): fun();
+        //     }
+        // } catch (err:Dynamic) {
+        //     trace('Task failed to execute with error: $err');
+        // }
     }
 
     public function taskTick():Void {

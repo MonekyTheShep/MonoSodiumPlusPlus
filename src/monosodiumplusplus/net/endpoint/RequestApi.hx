@@ -1,5 +1,6 @@
 package monosodiumplusplus.net.endpoint;
 
+import haxe.DynamicAccess;
 import monosodiumplusplus.net.utility.RateLimiter;
 import haxe.http.HttpMethod;
 import haxe.io.Bytes;
@@ -53,8 +54,10 @@ class RequestApi {
         }
             
         if (request.params != null) { 
-            for (name => value in request.params) {
-                httpBuilder.setParam(name, value);
+            trace(Json.stringify(request.params));
+            var dynamicParam:DynamicAccess<Dynamic> = request.params;
+            for (field => value in dynamicParam) {
+                httpBuilder.setParam(field, value);
             }    
         }
 
@@ -74,7 +77,7 @@ class RequestApi {
     }
 
      
-   function verboseTrace(verboseMessage:String, method:HttpMethod, userAgent:String, auth:Null<String>, params:Map<String, String>) {
+   function verboseTrace(verboseMessage:String, method:HttpMethod, userAgent:String, auth:Null<String>, params:Dynamic) {
         Utility.verboseTrace(verboseMessage);
         Utility.verboseTrace('Setting HTTP Method: ' + method);
         #if (sys || nodejs)

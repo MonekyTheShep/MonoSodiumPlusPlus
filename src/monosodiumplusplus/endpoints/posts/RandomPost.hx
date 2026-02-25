@@ -20,17 +20,16 @@ class RandomPost extends EndPoint {
     @:executeRequestApi
 	public function search(randomPostQuery:RandomPostQuery, onSuccess:SinglePostSchema->Void, onError:String->Void):Void {
 		final url:String = monosodium.getUrl() + Routes.RandomPost;
-        var params:Map<String, String> = new Map<String, String>();
 
-         if (randomPostQuery.tags.length > 0) {
-            var combineTags:String = randomPostQuery.tags.join(" ");
-            params["tags"] = combineTags;
+        var combineTags:String = "";
+        if (randomPostQuery.tags.length > 0) {
+            combineTags = randomPostQuery.tags.join(" ");
         }
 
         var endpointRequest:Request = {
             url: url,
             verboseMessage: 'Fetching Random Post',
-            params: params,
+            params: {tags: combineTags},
             method: Get
         };
 
