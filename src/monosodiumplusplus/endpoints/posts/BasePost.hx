@@ -10,13 +10,15 @@ class BasePost extends EndPoint{
     * @param tag The tag you want to add to array of tags
     */
 
-    public function setTag(tag:String):BasePost {
-        if (tag.length == 0) {
+    public function addTag(tag:String):BasePost {
+        if (StringTools.trim(tag).length == 0) {
             throw new haxe.Exception("Cant empty tag value");
         }
 
         if (!tags.contains(tag)) {
             this.tags.push(tag);
+        } else {
+            throw new haxe.Exception("Cant contain duplicate tag!");
         }
         return this;
     }
@@ -43,7 +45,7 @@ class BasePost extends EndPoint{
     */
 
     public function clearTags():Void {   
-        tags = [];
+        tags.resize(0);
     }
 
     /**
