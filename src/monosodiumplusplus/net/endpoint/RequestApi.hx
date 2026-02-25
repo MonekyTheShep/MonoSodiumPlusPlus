@@ -54,7 +54,6 @@ class RequestApi {
         }
             
         if (request.params != null) { 
-            trace(Json.stringify(request.params));
             var dynamicParam:DynamicAccess<Dynamic> = request.params;
             for (field => value in dynamicParam) {
                 httpBuilder.setParam(field, value);
