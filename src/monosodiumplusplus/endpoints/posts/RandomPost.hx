@@ -21,15 +21,10 @@ class RandomPost extends EndPoint {
 	public function search(randomPostQuery:RandomPostQuery, onSuccess:SinglePostSchema->Void, onError:String->Void):Void {
 		final url:String = monosodium.getUrl() + Routes.RandomPost;
 
-        var combineTags:String = "";
-        if (randomPostQuery.tags.length > 0) {
-            combineTags = randomPostQuery.tags.join(" ");
-        }
-
         var endpointRequest:Request = {
             url: url,
             verboseMessage: 'Fetching Random Post',
-            params: {tags: combineTags},
+            params: {tags: randomPostQuery.tags.join(" ")},
             method: Get
         };
 

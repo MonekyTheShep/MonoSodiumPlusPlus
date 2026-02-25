@@ -4,7 +4,6 @@ import monosodiumplusplus.endpoints.base.EndPoint;
 import monosodiumplusplus.endpoints.posts.query.MultiPostQuery;
 import monosodiumplusplus.net.endpoint.Request;
 import monosodiumplusplus.endpoints.posts.schemas.PostsSchema;
-import haxe.Json;
 
 /**
 * Multi Post endpoint
@@ -32,18 +31,11 @@ class MultiPost extends EndPoint {
         }
         
         final url:String = monosodium.getUrl() + Routes.Posts;
-        var paramLimit = Std.string(multiPostQuery.limit);
-        var paramPage = Std.string(multiPostQuery.page);
-
-        var combineTags:String = "";
-        if (multiPostQuery.tags.length > 0) {
-            combineTags = multiPostQuery.tags.join(" ");
-        }
 
         var endpointRequest:Request = {
             url: url,
             verboseMessage: 'Fetching Multiple Posts',
-            params: {limit : paramLimit, page: paramPage, tags: combineTags},
+            params: {limit : multiPostQuery.limit, page: multiPostQuery.page, tags: multiPostQuery.tags.join(" ")},
             method: Get
         };
 

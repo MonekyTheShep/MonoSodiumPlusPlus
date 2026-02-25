@@ -56,7 +56,7 @@ class RequestApi {
         if (request.params != null) { 
             var dynamicParam:DynamicAccess<Dynamic> = request.params;
             for (field => value in dynamicParam) {
-                httpBuilder.setParam(field, value);
+                httpBuilder.setParam(field, Std.string(value));
             }    
         }
 
@@ -84,7 +84,7 @@ class RequestApi {
         #end
         if (auth != null) Utility.verboseTrace('Setting Auth: ' + auth);
 
-        if (Lambda.count(params) != 0) Utility.verboseTrace('Setting Params: ' + Json.stringify(params));
+        if (params != null) Utility.verboseTrace('Setting Params: ' + Json.stringify(params));
     }
 
 }
