@@ -50,8 +50,9 @@ class RequestApi {
         }
 
         if (request.headers != null) { 
-            for (name => value in request.headers) {
-                httpBuilder.setHeader(name, value);
+            var dynamicHeader:DynamicAccess<Dynamic> = request.headers;
+            for (field => value in dynamicHeader) {
+                httpBuilder.setHeader(field, Std.string(value));
             }    
         }
             

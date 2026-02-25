@@ -6,6 +6,6 @@ typedef Request = {
     var method:HttpMethod;
     var ?verboseMessage:String;
     var ?params:Dynamic;
-    var ?headers:Map<String, String>;
+    var ?headers:Dynamic;
     var ?body:String;
 }
