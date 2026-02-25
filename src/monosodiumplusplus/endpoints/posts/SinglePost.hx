@@ -21,7 +21,7 @@ class SinglePost extends EndPoint {
 	@:executeRequestApi
 	public function search(id:Int, onSuccess:SinglePostSchema->Void, onError:String->Void):Void {
 		if (id < 0)
-			throw "Invalid ID";
+			throw new haxe.Exception("Invalid ID");
 		final url:String = monosodium.getUrl() + Routes.PostById(Std.string(id));
 
 		var params:Map<String, String> = ["id" => Std.string(id)];
@@ -42,11 +42,11 @@ class SinglePost extends EndPoint {
 	 * @param onSuccess Callback function that receives the single post you edited.
 	 * @param onError Callback function that receives the error message.
 	 */
-	 
+
 	@:executeRequestApi
 	public function edit(id:Int, editPost:EditPost, onSuccess:Post->Void, onError:String->Void):Void {
 		if (id < 0)
-			throw "Invalid ID";
+			throw new haxe.Exception("Invalid ID");
 		#if js
 		throw haxe.exceptions.NotImplementedException;
 		#end

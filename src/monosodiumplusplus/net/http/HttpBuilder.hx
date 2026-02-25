@@ -32,7 +32,7 @@ class HttpBuilder {
 	}
 
 	public function customRequest(url:String, method:HttpMethod):Void {
-		if (url.length == 0) throw "Can't have empty URL";
+		if (url.length == 0) new haxe.Exception("Can't have empty URL");
 
 		#if sys
 		var haxeHTTP:Http = new Http(url);

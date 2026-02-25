@@ -16,7 +16,7 @@ class MultiPost extends BasePost {
         if ((0 <= newLimit) && (newLimit <= 320)) {
             return limit = newLimit;
         } else {
-            throw "Can only set limit between 0-320";
+            throw new haxe.Exception("Can only set limit between 0-320");
         }
     }
 
@@ -24,7 +24,7 @@ class MultiPost extends BasePost {
         if ((0 < newPage) && (newPage <= 750)) {
             return page = newPage;
         } else {
-            throw "Can only set page number between 1-750";
+            throw new haxe.Exception("Can only set page number between 1-750");
         }
     }
 

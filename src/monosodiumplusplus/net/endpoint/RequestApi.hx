@@ -22,8 +22,8 @@ class RequestApi {
     }
 
     public function executeRequest(request:Request, onSuccess:String->Void, onError:String->Void):Void {
-        if (request.url.length == 0) throw "Can't have empty URL.";
-        if (request.method == null) throw "Can't have empty Method.";
+        if (request.url.length == 0) throw new haxe.Exception("Can't have empty URL.");
+        if (request.method == null) throw new haxe.Exception("Can't have empty Method.");
         
         var httpBuilder:HttpBuilder = new HttpBuilder();
 

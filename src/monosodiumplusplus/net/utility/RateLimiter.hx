@@ -16,8 +16,8 @@ class RateLimiter {
     var monosodium:MonoSodiumPlusPlus;
     
     public function new(rate:Int, capacity:Int, monosodium:MonoSodiumPlusPlus) {
-        if (rate == 0) throw("Invalid rate!");
-        if (capacity == 0) throw("Invalid capacity!");
+        if (rate == 0) throw new haxe.Exception("Invalid rate!");
+        if (capacity == 0) throw new haxe.Exception("Invalid capacity!");
  
         this.rate = rate;
         this.capacity = capacity;

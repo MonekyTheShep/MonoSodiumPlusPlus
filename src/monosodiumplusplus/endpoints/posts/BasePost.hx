@@ -12,10 +12,12 @@ class BasePost extends EndPoint{
 
     public function setTag(tag:String):BasePost {
         if (tag.length == 0) {
-            throw "Cant empty tag value";
+            throw new haxe.Exception("Cant empty tag value");
         }
 
-        this.tags.push(tag);
+        if (!tags.contains(tag)) {
+            this.tags.push(tag);
+        }
         return this;
     }
     
@@ -26,7 +28,7 @@ class BasePost extends EndPoint{
 
     public function removeTag(tag:String):BasePost {
         if (tag.length == 0) {
-            throw "Cant empty tag value";
+            throw new haxe.Exception("Cant empty tag value");
         }
 
         if(this.tags.contains(tag)) {
