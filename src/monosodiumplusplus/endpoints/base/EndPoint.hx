@@ -16,10 +16,6 @@ class EndPoint {
 		this.requestApi = requestApi;
 	}
 
-	function buildParams():Map<String, String> {
-		return [];
-	}
-
 	function handleResponse<T>(data:String, onSuccess:T->Void, onError:String->Void):Void {
 		try {
 			var parsed:T = Json.parse(data);
