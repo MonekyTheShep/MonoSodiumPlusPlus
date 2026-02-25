@@ -37,14 +37,10 @@ monosodium.post.search(
         err -> trace("Error: " + err));
 
 // search multiple posts with tags
-monosodium.posts
-        .setTag("-female")
-        .setTag("femboy");
-
 final PAGE_NUMBER:Int = 1;
 final POST_LIMIT:Int = 20;
 
-monosodium.posts.search(PAGE_NUMBER, POST_LIMIT,
+monosodium.posts.search({tags: ["femboy", "-female"], page: PAGE_NUMBER, limit: POST_LIMIT},
         postsData -> {
                 for(post in postsData.posts) {
                         trace("Post ID: ", post.id);
@@ -53,11 +49,8 @@ monosodium.posts.search(PAGE_NUMBER, POST_LIMIT,
         err -> trace("Error: " + err));
 
 // pull a random post with tags
-monosodium.randomPost
-        .setTag("-female")
-        .setTag("femboy");
-
 monosodium.randomPost.search(
+        {tags: ["femboy", "-female"]},
         postData -> {   
                 trace("Post ID: ", postData.post.id);
         },
