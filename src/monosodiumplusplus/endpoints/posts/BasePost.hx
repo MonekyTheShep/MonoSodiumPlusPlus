@@ -3,7 +3,7 @@ package monosodiumplusplus.endpoints.posts;
 import monosodiumplusplus.endpoints.base.EndPoint;
 import haxe.DynamicAccess;
 
-class BasePost extends EndPoint {
+abstract class BasePost extends EndPoint {
 	function validTags(query:Dynamic) {
 		var query:DynamicAccess<Dynamic> = query;
 
