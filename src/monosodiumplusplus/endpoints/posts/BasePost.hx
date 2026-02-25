@@ -10,7 +10,7 @@ class BasePost extends EndPoint{
     * @param tag The tag you want to add to array of tags
     */
 
-    public function addTag(tag:String):BasePost {
+    public function setTag(tag:String):BasePost {
         if (StringTools.trim(tag).length == 0) {
             throw new haxe.Exception("Cant empty tag value");
         }
