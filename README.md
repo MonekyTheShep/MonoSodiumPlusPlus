@@ -26,9 +26,10 @@ var monosodium:MonoSodiumPlusPlus = new MonoSodiumPlusPlus();
 
 monosodium.login("username", "api_token");
 
-final POST_ID:Int = 5833293;
 
 // search individual post
+final POST_ID:Int = 5833293;
+
 monosodium.post.search(
         POST_ID,
         postData -> {   
