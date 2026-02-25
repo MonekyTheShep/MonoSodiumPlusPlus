@@ -34,7 +34,7 @@ class MultiPost extends BasePost {
 
         final url:String = monosodium.getUrl() + Routes.Posts;
 
-        var combineTags = multiPostQuery.tags.join(" ");
+        var combineTags = trimTags(multiPostQuery.tags).join(" ");
 
         var endpointRequest:Request = {
             url: url,

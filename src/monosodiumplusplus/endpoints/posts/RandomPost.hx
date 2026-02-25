@@ -24,7 +24,7 @@ class RandomPost extends BasePost {
 
 		final url:String = monosodium.getUrl() + Routes.RandomPost;
 
-        var combineTags = randomPostQuery.tags.join(" ");
+        var combineTags = trimTags(randomPostQuery.tags).join(" ");
 
         var endpointRequest:Request = {
             url: url,

@@ -17,4 +17,8 @@ abstract class BasePost extends EndPoint {
 			}
 		}
 	}
+
+    function trimTags(tags:Array<String>):Array<String> {
+        return tags.map(tag -> StringTools.replace(tag, " ", ""));
+    }
 }
