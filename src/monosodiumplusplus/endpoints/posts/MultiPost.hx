@@ -46,8 +46,8 @@ class MultiPost extends BasePost {
     * Search Multi Post EndPoint
     * @param pageNumber Page number between 1-750
     * @param postLimit Post limit between 0-320
-    * @param onSuccess Callback function that receives the PostSchema data
-    * @param onError Callback function that receives the error message
+    * @param onSuccess Callback function that receives the multiple posts.
+    * @param onError Callback function that receives the error message.
     */
 
     @:executeRequestApi

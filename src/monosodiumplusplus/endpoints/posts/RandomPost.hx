@@ -20,8 +20,8 @@ class RandomPost extends BasePost {
 
     /**
     * Search Random Post EndPoint
-    * @param onSuccess Callback function that receives the PostSchema data
-    * @param onError Callback function that receives the error message
+    * @param onSuccess Callback function that receives the single post.
+    * @param onError Callback function that receives the error message.
     */
 
     @:executeRequestApi

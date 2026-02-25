@@ -13,9 +13,9 @@ class SinglePost extends EndPoint {
 
 	/**
 	 * Search Post EndPoint
-	 * @param id The post's ID you want to search
-	 * @param onSuccess Callback function that receives the PostSchema data
-	 * @param onError Callback function that receives the error message
+	 * @param id The Post's ID you want to search.
+	 * @param onSuccess Callback function that receives the single post.
+	 * @param onError Callback function that receives the error message.
 	 */
 
 	@:executeRequestApi
@@ -37,13 +37,14 @@ class SinglePost extends EndPoint {
 
 	/**
 	 * Edit Post EndPoint
-	 * @param id The post's ID you want to search
+	 * @param id The Post's ID you want to edit.
 	 * @param editPostSchema The post's schema you want to edit
-	 * @param onSuccess Callback function that receives the PostSchema data
-	 * @param onError Callback function that receives the error message
+	 * @param onSuccess Callback function that receives the single post you edited.
+	 * @param onError Callback function that receives the error message.
 	 */
+	 
 	@:executeRequestApi
-	public function edit(id:Int, editPostSchema:EditPost, onSuccess:Post->Void, onError:String->Void):Void {
+	public function edit(id:Int, editPost:EditPost, onSuccess:Post->Void, onError:String->Void):Void {
 		if (id < 0)
 			throw "Invalid ID";
 		#if js
@@ -59,7 +60,7 @@ class SinglePost extends EndPoint {
 			params: params,
 			verboseMessage: 'Fetching Single Post',
 			method: Patch,
-			body: Json.stringify(editPostSchema)
+			body: Json.stringify(editPost)
 		};
 	}
 }
