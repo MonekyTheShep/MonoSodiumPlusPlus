@@ -20,10 +20,10 @@ class RandomPost extends BasePost {
 
     @:executeRequestApi
 	public function search(randomPostQuery:RandomPostQuery, onSuccess:SinglePostSchema->Void, onError:String->Void):Void {
+        validateTags(randomPostQuery);
+
 		final url:String = monosodium.getUrl() + Routes.RandomPost;
 
-        validateTags(randomPostQuery);
-       
         var combineTags = randomPostQuery.tags.join(" ");
 
         var endpointRequest:Request = {

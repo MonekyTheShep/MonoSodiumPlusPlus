@@ -30,9 +30,9 @@ class MultiPost extends BasePost {
             throw new haxe.Exception("Can only set page number between 1-750");
         }
         
-        final url:String = monosodium.getUrl() + Routes.Posts;
-
         validateTags(multiPostQuery);
+
+        final url:String = monosodium.getUrl() + Routes.Posts;
 
         var combineTags = multiPostQuery.tags.join(" ");
 
