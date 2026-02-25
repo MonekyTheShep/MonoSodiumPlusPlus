@@ -9,7 +9,7 @@ import monosodiumplusplus.endpoints.posts.schemas.PostsSchema;
 * Multi Post endpoint
 */
 
-class MultiPost extends EndPoint {
+class MultiPost extends BasePost {
     /**
     * Search Multi Post EndPoint
     * @param pageNumber Page number between 1-750
@@ -32,9 +32,7 @@ class MultiPost extends EndPoint {
         
         final url:String = monosodium.getUrl() + Routes.Posts;
 
-        for (tag in multiPostQuery.tags) {
-            if (StringTools.trim(tag).length == 0) throw new haxe.Exception("Can't have empty tag");
-        }
+        validTags(multiPostQuery);
        
         var combineTags = multiPostQuery.tags.join(" ");
 

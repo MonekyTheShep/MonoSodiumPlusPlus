@@ -11,7 +11,7 @@ import haxe.Json;
 * Random Post endpoint. 
 */
 
-class RandomPost extends EndPoint {
+class RandomPost extends BasePost {
     /**
     * Search Random Post EndPoint
     * @param onSuccess Callback function that receives the single post.
@@ -22,9 +22,7 @@ class RandomPost extends EndPoint {
 	public function search(randomPostQuery:RandomPostQuery, onSuccess:SinglePostSchema->Void, onError:String->Void):Void {
 		final url:String = monosodium.getUrl() + Routes.RandomPost;
 
-        for (tag in randomPostQuery.tags) {
-            if (StringTools.trim(tag).length == 0) throw new haxe.Exception("Can't have empty tag");
-        }
+        validTags(randomPostQuery);
        
         var combineTags = randomPostQuery.tags.join(" ");
 
