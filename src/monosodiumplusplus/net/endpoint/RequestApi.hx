@@ -30,12 +30,14 @@ class RequestApi {
 
         var parseAuth:Null<String> = null;
         if (monosodium.username != null && monosodium.api_token != null) parseAuth = (monosodium.username + ' : ' + Utility.censorString(monosodium.api_token));
-        
-        if (monosodium.verboseMode) verboseTrace(request.verboseMessage, request.method, Constants.DEFAULT_USER_AGENT, parseAuth, request.params);
 
+        var userAgent = null;
         #if (sys || nodejs)
-        httpBuilder.setHeader("User-Agent", Constants.DEFAULT_USER_AGENT);
+        userAgent = Constants.DEFAULT_USER_AGENT;
+        httpBuilder.setHeader("User-Agent", userAgent);
         #end 
+
+        if (monosodium.verboseMode) verboseTrace(request.verboseMessage, request.method, userAgent, parseAuth, request.params);
 
         if (monosodium.username != null && monosodium.api_token != null) {
 			httpBuilder.setHeader("Authorization", "Basic " + 
@@ -77,11 +79,11 @@ class RequestApi {
 
      
    function verboseTrace(verboseMessage:String, method:HttpMethod, userAgent:String, auth:Null<String>, params:Dynamic) {
-        Utility.verboseTrace(verboseMessage);
+        if (verboseMessage != null) Utility.verboseTrace(verboseMessage);
         Utility.verboseTrace('Setting HTTP Method: ' + method);
-        #if (sys || nodejs)
-        Utility.verboseTrace('Setting User Agent: ' + userAgent);
-        #end
+        
+        if (userAgent != null) Utility.verboseTrace('Setting User Agent: ' + userAgent);
+    
         if (auth != null) Utility.verboseTrace('Setting Auth: ' + auth);
 
         if (params != null) Utility.verboseTrace('Setting Params: ' + Json.stringify(params));
