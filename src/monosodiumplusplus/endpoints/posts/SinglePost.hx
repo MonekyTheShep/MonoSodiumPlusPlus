@@ -30,7 +30,6 @@ class SinglePost extends EndPoint {
 			verboseMessage: 'Fetching Single Post',
 			method: Get
 		};
-
 	}
 
 	/**
