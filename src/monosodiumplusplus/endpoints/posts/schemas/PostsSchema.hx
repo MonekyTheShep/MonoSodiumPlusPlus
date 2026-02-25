@@ -8,10 +8,6 @@ typedef SinglePostSchema = {
     var post:Post;
 }
 
-typedef EditPostSchema = {
-    var post:EditPost;
-}
-
 typedef EditPost = {
     var ?tag_string:String;
     var ?old_tag_string:String;
@@ -34,6 +30,7 @@ typedef EditPost = {
     var ?hide_from_anonymous:Bool;
     var ?hide_from_search_engines:Bool;
 }
+
 typedef Post = {
     var ?id:Int;
     var ?created_at:String;
