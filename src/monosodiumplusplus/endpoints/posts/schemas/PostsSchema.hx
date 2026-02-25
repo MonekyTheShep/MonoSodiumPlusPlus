@@ -4,11 +4,11 @@ typedef MultiPostSchema = {
     var posts:Array<Post>;
 }
 
-typedef PostSchema = {
+typedef SinglePostSchema = {
     var post:Post;
 }
 
-typedef PostEditSchema = {
+typedef EditPostSchema = {
     var post:EditPost;
 }
 

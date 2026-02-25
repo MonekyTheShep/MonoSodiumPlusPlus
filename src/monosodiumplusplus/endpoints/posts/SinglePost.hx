@@ -19,7 +19,7 @@ class SinglePost extends EndPoint {
 	 */
 
 	@:executeRequestApi
-	public function search(id:Int, onSuccess:PostSchema->Void, onError:String->Void):Void {
+	public function search(id:Int, onSuccess:SinglePostSchema->Void, onError:String->Void):Void {
 		if (id < 0)
 			throw "Invalid ID";
 		final url:String = monosodium.getUrl() + Routes.PostById(Std.string(id));
@@ -43,7 +43,7 @@ class SinglePost extends EndPoint {
 	 * @param onError Callback function that receives the error message
 	 */
 	@:executeRequestApi
-	public function edit(id:Int, editPostSchema:EditPost, onSuccess:PostSchema->Void, onError:String->Void):Void {
+	public function edit(id:Int, editPostSchema:EditPostSchema, onSuccess:EditPostSchema->Void, onError:String->Void):Void {
 		if (id < 0)
 			throw "Invalid ID";
 		#if js

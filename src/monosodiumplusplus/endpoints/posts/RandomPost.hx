@@ -25,7 +25,7 @@ class RandomPost extends BasePost {
     */
 
     @:executeRequestApi
-	public function search(onSuccess:PostSchema->Void, onError:String->Void):Void {
+	public function search(onSuccess:SinglePostSchema->Void, onError:String->Void):Void {
 		final url:String = monosodium.getUrl() + Routes.RandomPost;
 
         var endpointRequest:Request = {
