@@ -53,7 +53,7 @@ class SinglePost extends EndPoint {
 		var endpointRequest:Request = {
 			url: url,
 			params: {id: id},
-			verboseMessage: 'Fetching Single Post',
+			verboseMessage: 'Editing Single Post',
 			method: Patch,
 			body: Json.stringify(editPost)
 		};
