@@ -67,17 +67,11 @@ class HttpBuilder {
 		
 
 		#if (nodejs || js)
-		// Build Params
 		var parseUrl:URL = new URL(url);
 		
  		for (param in params) {
 			parseUrl.searchParams.append(param.name, param.value);
 		}
-
-		/**
-			Build Headers with JS Header
-			https://api.haxe.org/js/html/Headers.html
-		**/ 
 
 		var initialHeaders:Array<Array<String>> = [["Accept", "application/json"]];
 		var buildHeaders:Headers = new Headers(initialHeaders);
@@ -86,10 +80,6 @@ class HttpBuilder {
 			buildHeaders.append(header.name, header.value);
 		}
 
-		/**
-			Build the Request with RequestInit
-			https://api.haxe.org/js/html/RequestInit.html
-		**/
 		final options:RequestInit = {
 			method: method,
 			headers: buildHeaders
@@ -100,12 +90,6 @@ class HttpBuilder {
 			buildHeaders.append("Content-Type", "application/json");
 		}
 
-		/**
-			Haxe Extern exposes the fetch in Browser.
-			Uses promises to return data.
-			https://api.haxe.org/js/lib/Promise.html
-		**/ 
-			
 		#if (!nodejs)
 		Browser.window.fetch(parseUrl.href, options).then(res ->  {
 			if (!res.ok) {
