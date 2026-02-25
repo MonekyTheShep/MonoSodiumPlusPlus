@@ -22,7 +22,7 @@ class RandomPost extends BasePost {
 	public function search(randomPostQuery:RandomPostQuery, onSuccess:SinglePostSchema->Void, onError:String->Void):Void {
 		final url:String = monosodium.getUrl() + Routes.RandomPost;
 
-        validTags(randomPostQuery);
+        validateTags(randomPostQuery);
        
         var combineTags = randomPostQuery.tags.join(" ");
 

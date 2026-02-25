@@ -4,7 +4,7 @@ import monosodiumplusplus.endpoints.base.EndPoint;
 import haxe.DynamicAccess;
 
 abstract class BasePost extends EndPoint {
-	function validTags(query:Dynamic) {
+	function validateTags(query:Dynamic) {
 		var query:DynamicAccess<Dynamic> = query;
 
 		for (key in query.keys()) {
