@@ -1,10 +1,9 @@
-package monosodiumplusplus.endpoints.posts;
+package monosodiumplusplus.endpoints.posts.utility;
 
-import monosodiumplusplus.endpoints.base.EndPoint;
 import haxe.DynamicAccess;
 
-abstract class BasePost extends EndPoint {
-	function validateTags(query:Dynamic) {
+class PostUtility {
+	public static function validateTags(query:Dynamic) {
 		var dynamicQuery:DynamicAccess<Dynamic> = query;
 
 		for (key in dynamicQuery.keys()) {
@@ -18,7 +17,7 @@ abstract class BasePost extends EndPoint {
 		}
 	}
 
-    function trimTags(tags:Array<String>):Array<String> {
+    public static function trimTags(tags:Array<String>):Array<String> {
         return tags.map(tag -> StringTools.replace(tag, " ", ""));
     }
 }

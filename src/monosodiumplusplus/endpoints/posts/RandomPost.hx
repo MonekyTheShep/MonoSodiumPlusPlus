@@ -1,5 +1,6 @@
 package monosodiumplusplus.endpoints.posts;
 
+import monosodiumplusplus.endpoints.posts.utility.PostUtility;
 import haxe.DynamicAccess;
 import monosodiumplusplus.endpoints.base.EndPoint;
 import monosodiumplusplus.endpoints.posts.query.RandomPostQuery;
@@ -11,7 +12,7 @@ import haxe.Json;
 * Random Post endpoint. 
 */
 
-class RandomPost extends BasePost {
+class RandomPost extends EndPoint {
     /**
     * Search Random Post EndPoint
     * @param onSuccess Callback function that receives the single post.
@@ -20,11 +21,11 @@ class RandomPost extends BasePost {
 
     @:executeRequestApi
 	public function search(randomPostQuery:RandomPostQuery, onSuccess:SinglePostSchema->Void, onError:String->Void):Void {
-        validateTags(randomPostQuery);
+        PostUtility.validateTags(randomPostQuery);
 
 		final url:String = monosodium.getUrl() + Routes.RandomPost;
 
-        var combineTags = trimTags(randomPostQuery.tags).join(" ");
+        var combineTags = PostUtility.trimTags(randomPostQuery.tags).join(" ");
 
         var endpointRequest:Request = {
             url: url,

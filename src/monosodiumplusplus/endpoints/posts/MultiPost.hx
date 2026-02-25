@@ -1,5 +1,6 @@
 package monosodiumplusplus.endpoints.posts;
 
+import monosodiumplusplus.endpoints.posts.utility.PostUtility;
 import monosodiumplusplus.endpoints.base.EndPoint;
 import monosodiumplusplus.endpoints.posts.query.MultiPostQuery;
 import monosodiumplusplus.net.endpoint.Request;
@@ -9,7 +10,7 @@ import monosodiumplusplus.endpoints.posts.schemas.PostsSchema;
 * Multi Post endpoint
 */
 
-class MultiPost extends BasePost {
+class MultiPost extends EndPoint {
     /**
     * Search Multi Post EndPoint
     * @param pageNumber Page number between 1-750
@@ -30,11 +31,11 @@ class MultiPost extends BasePost {
             throw new haxe.Exception("Can only set page number between 1-750");
         }
         
-        validateTags(multiPostQuery);
+        PostUtility.validateTags(multiPostQuery);
 
         final url:String = monosodium.getUrl() + Routes.Posts;
 
-        var combineTags = trimTags(multiPostQuery.tags).join(" ");
+        var combineTags = PostUtility.trimTags(multiPostQuery.tags).join(" ");
 
         var endpointRequest:Request = {
             url: url,
