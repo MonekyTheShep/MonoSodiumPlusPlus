@@ -32,10 +32,16 @@ class MultiPost extends EndPoint {
         
         final url:String = monosodium.getUrl() + Routes.Posts;
 
+        for (tag in multiPostQuery.tags) {
+            if (StringTools.trim(tag).length == 0) throw new haxe.Exception("Can't have empty tag");
+        }
+       
+        var combineTags = multiPostQuery.tags.join(" ");
+
         var endpointRequest:Request = {
             url: url,
             verboseMessage: 'Fetching Multiple Posts',
-            params: {limit : multiPostQuery.limit, page: multiPostQuery.page, tags: multiPostQuery.tags.join(" ")},
+            params: {limit : multiPostQuery.limit, page: multiPostQuery.page, tags: combineTags},
             method: Get
         };
 

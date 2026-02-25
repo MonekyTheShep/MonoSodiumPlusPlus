@@ -1,5 +1,6 @@
 package monosodiumplusplus.endpoints.posts;
 
+import haxe.DynamicAccess;
 import monosodiumplusplus.endpoints.base.EndPoint;
 import monosodiumplusplus.endpoints.posts.query.RandomPostQuery;
 import monosodiumplusplus.net.endpoint.Request;
@@ -21,10 +22,16 @@ class RandomPost extends EndPoint {
 	public function search(randomPostQuery:RandomPostQuery, onSuccess:SinglePostSchema->Void, onError:String->Void):Void {
 		final url:String = monosodium.getUrl() + Routes.RandomPost;
 
+        for (tag in randomPostQuery.tags) {
+            if (StringTools.trim(tag).length == 0) throw new haxe.Exception("Can't have empty tag");
+        }
+       
+        var combineTags = randomPostQuery.tags.join(" ");
+
         var endpointRequest:Request = {
             url: url,
             verboseMessage: 'Fetching Random Post',
-            params: {tags: randomPostQuery.tags.join(" ")},
+            params: {tags: combineTags},
             method: Get
         };
 
