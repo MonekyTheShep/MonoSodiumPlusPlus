@@ -13,8 +13,7 @@ import monosodiumplusplus.endpoints.posts.schemas.PostsSchema;
 class MultiPost extends EndPoint {
     /**
     * Search Multi Post EndPoint
-    * @param pageNumber Page number between 1-750
-    * @param postLimit Post limit between 0-320
+    * @param multiPostQuery Query to send to API.
     * @param onSuccess Callback function that receives the multiple posts.
     * @param onError Callback function that receives the error message.
     */

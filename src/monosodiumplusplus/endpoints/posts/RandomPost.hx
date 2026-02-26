@@ -15,6 +15,7 @@ import haxe.Json;
 class RandomPost extends EndPoint {
     /**
     * Search Random Post EndPoint
+    * @param randomPostQuery Query to send to API.
     * @param onSuccess Callback function that receives the single post.
     * @param onError Callback function that receives the error message.
     */
