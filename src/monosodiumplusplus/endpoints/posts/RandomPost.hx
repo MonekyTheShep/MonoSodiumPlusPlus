@@ -22,7 +22,7 @@ class RandomPost extends EndPoint {
 
     @:executeRequestApi
 	public function search(randomPostQuery:RandomPostQuery, onSuccess:SinglePostSchema->Void, onError:String->Void):Void {
-        PostUtility.validateTags(randomPostQuery);
+        PostUtility.validateTags(randomPostQuery.tags);
 
 		final url:String = monosodium.getUrl() + Routes.RandomPost;
 

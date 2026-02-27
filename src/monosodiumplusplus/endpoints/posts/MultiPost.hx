@@ -30,7 +30,7 @@ class MultiPost extends EndPoint {
             throw new haxe.Exception("Can only set page number between 1-750");
         }
         
-        PostUtility.validateTags(multiPostQuery);
+        PostUtility.validateTags(multiPostQuery.tags);
 
         final url:String = monosodium.getUrl() + Routes.Posts;
 
