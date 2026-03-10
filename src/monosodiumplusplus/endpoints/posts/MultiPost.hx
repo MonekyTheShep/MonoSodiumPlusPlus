@@ -1,7 +1,7 @@
 package monosodiumplusplus.endpoints.posts;
 
 import monosodiumplusplus.endpoints.posts.utility.PostUtility;
-import monosodiumplusplus.endpoints.base.EndPoint;
+import monosodiumplusplus.endpoints.base.Endpoint;
 import monosodiumplusplus.endpoints.posts.query.MultiPostQuery;
 import monosodiumplusplus.net.endpoint.Request;
 import monosodiumplusplus.endpoints.posts.schemas.PostsSchema;
@@ -10,7 +10,7 @@ import monosodiumplusplus.endpoints.posts.schemas.PostsSchema;
 * Multi Post endpoint
 */
 
-class MultiPost extends EndPoint {
+class MultiPost extends Endpoint {
     /**
     * Search Multi Post EndPoint
     * @param multiPostQuery Query to send to API.

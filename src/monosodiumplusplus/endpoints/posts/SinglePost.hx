@@ -2,14 +2,14 @@ package monosodiumplusplus.endpoints.posts;
 
 import monosodiumplusplus.endpoints.posts.schemas.PostsSchema;
 import haxe.Json;
-import monosodiumplusplus.endpoints.base.EndPoint;
+import monosodiumplusplus.endpoints.base.Endpoint;
 import monosodiumplusplus.net.endpoint.Request;
 
 /**
  * Post endpoint
  */
 
-class SinglePost extends EndPoint {
+class SinglePost extends Endpoint {
 
 	/**
 	 * Search Post EndPoint

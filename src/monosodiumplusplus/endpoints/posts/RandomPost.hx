@@ -2,7 +2,7 @@ package monosodiumplusplus.endpoints.posts;
 
 import monosodiumplusplus.endpoints.posts.utility.PostUtility;
 import haxe.DynamicAccess;
-import monosodiumplusplus.endpoints.base.EndPoint;
+import monosodiumplusplus.endpoints.base.Endpoint;
 import monosodiumplusplus.endpoints.posts.query.RandomPostQuery;
 import monosodiumplusplus.net.endpoint.Request;
 import monosodiumplusplus.endpoints.posts.schemas.PostsSchema;
@@ -12,7 +12,7 @@ import haxe.Json;
 * Random Post endpoint. 
 */
 
-class RandomPost extends EndPoint {
+class RandomPost extends Endpoint {
     /**
     * Search Random Post EndPoint
     * @param randomPostQuery Query to send to API.

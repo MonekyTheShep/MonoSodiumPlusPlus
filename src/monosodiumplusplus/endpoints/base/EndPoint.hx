@@ -6,7 +6,7 @@ import monosodiumplusplus.MonoSodiumPlusPlus;
 
 @:autoBuild(monosodiumplusplus.macros.RequestMacro.build())
 
-class EndPoint {
+abstract class Endpoint {
 	var monosodium:MonoSodiumPlusPlus;
 
 	var requestApi:RequestApi;
@@ -16,7 +16,7 @@ class EndPoint {
 		this.requestApi = requestApi;
 	}
 
-	function handleResponse<T>(data:String, onSuccess:T->Void, onError:String->Void):Void {
+	static function handleResponse<T>(data:String, onSuccess:T->Void, onError:String->Void):Void {
 		try {
 			var parsed:T = Json.parse(data);
 			onSuccess(parsed);
@@ -25,7 +25,7 @@ class EndPoint {
 		}
 	}
 
-	function handleError(err:String, onError:String->Void) {
+	static function handleError(err:String, onError:String->Void) {
 		onError('Failed to connect to HTTP url! ${err}');
 	}
 }

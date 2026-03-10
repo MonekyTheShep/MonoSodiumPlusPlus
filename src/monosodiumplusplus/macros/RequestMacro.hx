@@ -22,8 +22,8 @@ class RequestMacro {
 					case FFun(f):
 						switch (f.expr.expr) {
 							case EBlock(exprs):
-								exprs.push(macro requestApi.request(endpointRequest, data -> handleResponse(data, onSuccess, onError),
-									err -> handleError(err, onError)));
+								exprs.push(macro requestApi.request(endpointRequest, data -> Endpoint.handleResponse(data, onSuccess, onError),
+									err -> Endpoint.handleError(err, onError)));
 							default:
 						}
 					default:
