@@ -1,12 +1,10 @@
 package monosodiumplusplus.endpoints.posts;
 
 import monosodiumplusplus.endpoints.posts.utility.PostUtility;
-import haxe.DynamicAccess;
 import monosodiumplusplus.endpoints.base.Endpoint;
 import monosodiumplusplus.endpoints.posts.query.RandomPostQuery;
 import monosodiumplusplus.net.endpoint.Request;
 import monosodiumplusplus.endpoints.posts.schemas.PostsSchema;
-import haxe.Json;
 
 /**
 * Random Post endpoint. 

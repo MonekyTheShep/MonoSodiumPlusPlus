@@ -37,7 +37,7 @@ class RequestApi {
         httpBuilder.setHeader("User-Agent", userAgent);
         #end 
 
-        if (monosodium.verboseMode) verboseTrace(request.verboseMessage, request.method, userAgent, parseAuth, request.params);
+        if (monosodium.verboseMode) verboseTrace(request.verboseMessage, request.url, request.method, userAgent, parseAuth, request.params);
 
         if (monosodium.username != null && monosodium.api_token != null) {
 			httpBuilder.setHeader("Authorization", "Basic " + 
@@ -77,10 +77,12 @@ class RequestApi {
 
         httpBuilder.customRequest(request.url, request.method);
     }
-
      
-   function verboseTrace(verboseMessage:String, method:HttpMethod, userAgent:String, auth:Null<String>, params:Dynamic) {
+   function verboseTrace(verboseMessage:String, url:String, method:HttpMethod, userAgent:String, auth:Null<String>, params:Dynamic) {
         if (verboseMessage != null) Utility.verboseTrace(verboseMessage);
+
+        Utility.verboseTrace('Setting HTTP URL: ' + url);
+
         Utility.verboseTrace('Setting HTTP Method: ' + method);
         
         if (userAgent != null) Utility.verboseTrace('Setting User Agent: ' + userAgent);

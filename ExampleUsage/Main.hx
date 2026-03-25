@@ -13,9 +13,9 @@ class Main {
 
 		// monosodium.login("username", "api_token");
 
+		// search individual post
 		final POST_ID:Int = 5833293;
 
-		// search individual post
 		monosodium.post.search(POST_ID, postData -> {
 			trace("Single Post ID: ", postData.post.id);
 		}
