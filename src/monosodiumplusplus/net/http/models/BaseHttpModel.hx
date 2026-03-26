@@ -10,8 +10,4 @@ class BaseHttpModel {
         this.name = name;
         this.value = value;
     }
-
-	@:to public function toString():String {
-		return Json.stringify({name: name, value: value});
-	}
 }
