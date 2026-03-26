@@ -5,13 +5,17 @@ import monosodiumplusplus.net.http.models.Header;
 import monosodiumplusplus.net.http.models.Param;
 
 import haxe.http.HttpMethod;
+
 #if sys
 import haxe.io.BytesOutput;
 import haxe.Http;
 #end
 
-#if (nodejs || js)
+#if nodejs
 import monosodiumplusplus.net.http.Fetch;
+#end
+
+#if (nodejs || js)
 import js.html.Headers;
 import js.html.URL;
 import js.html.RequestInit;
