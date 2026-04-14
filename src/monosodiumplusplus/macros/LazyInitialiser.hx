@@ -13,7 +13,6 @@ using Lambda;
 	instance does not need to be loaded into memory. This also effectively makes each endpoint 
 	instance a singleton from within the monosodium instance.
 **/
-
 class LazyInitialiser {
 	macro static public function build():Array<Field> {
 		final fields = Context.getBuildFields();
@@ -22,58 +21,58 @@ class LazyInitialiser {
 		for (field in fields) {
 			var meta = field.meta;
 
-			if (meta.exists(m -> m.name == ":lazyInitialise")) {
-				switch field.kind {
-					case FVar(type, e):
-						// add meta and change field to property getter and no setter
-						// isVar is not needed but it makes sure the property can be accessed by macros and reflect.
-						field.meta.push({name: ":isVar", pos: field.pos});
-						field.meta.push({name: ":keep", pos: field.pos});
-						field.kind = FProp("get", "never", type);
+			if (!meta.exists(m -> m.name == ":lazyInitialise"))
+				continue;
 
-						// Get the type of the getter/setter to place inside of getter.
-						final typePath:TypePath = switch type {
-							case TPath(p): p;
-							default: Context.error("@:lazy requires an explicit type", field.pos);
-						};
+			switch field.kind {
+				case FVar(type, e):
+					// add meta and change field to property getter and no setter
+					// isVar is not needed but it makes sure the property can be accessed by macros and reflect.
+					field.meta.push({name: ":isVar", pos: field.pos});
+					field.meta.push({name: ":keep", pos: field.pos});
+					field.kind = FProp("get", "never", type);
 
-						final name:String = field.name;
-						final backendField:String = '_' + name;
+					// Get the type of the getter/setter to place inside of getter.
+					final typePath:TypePath = switch type {
+						case TPath(p): p;
+						default: Context.error("@:lazy requires an explicit type", field.pos);
+					};
 
-						// Push backend field
-						newFields.push({
-							name: backendField,
-							access: [APrivate],
-							kind: FVar(type, null),
-							pos: field.pos,
-							meta: [
-								{
-									name: ":keep",
-									pos: field.pos
-								},
-							]
-						});
+					final name:String = field.name;
+					final backendField:String = '_' + name;
 
-						// Create getter for field
-						newFields.push({
-							name: "get_" + name,
-							kind: FFun({
-								args: [],
-								ret: type,
-								expr: macro {
-									if (this.$backendField == null) {
-										this.$backendField = new $typePath(this, requestApi);
-									}
-									return this.$backendField;
+					// Push backend field
+					newFields.push({
+						name: backendField,
+						access: [APrivate],
+						kind: FVar(type, null),
+						pos: field.pos,
+						meta: [
+							{
+								name: ":keep",
+								pos: field.pos
+							},
+						]
+					});
+
+					// Create getter for field
+					newFields.push({
+						name: "get_" + name,
+						kind: FFun({
+							args: [],
+							ret: type,
+							expr: macro {
+								if (this.$backendField == null) {
+									this.$backendField = new $typePath(this, requestApi);
 								}
-							}),
-							pos: field.pos
-						});
+								return this.$backendField;
+							}
+						}),
+						pos: field.pos
+					});
 
-					default:
-						Context.error("Can't use @:lazyInitialise on non variable field.", field.pos);
-						break;
-				}
+				default:
+					Context.error("Can't use @:lazyInitialise on non variable field.", field.pos);
 			}
 		}
 
