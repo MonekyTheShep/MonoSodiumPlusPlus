@@ -10,15 +10,9 @@ class RequestMacro {
 		final fields:Array<Field> = Context.getBuildFields();
 
 		for (field in fields) {
-			var injectMeta:MetadataEntry = null;
-			for (m in field.meta) {
-				if (m.name == ":executeRequestApi") {
-					injectMeta = m;
-				}
-			}
+			if (!meta.exists(m -> m.name == ":executeRequestApi")) continue;
 
-			if (injectMeta != null) {
-				switch (field.kind) {
+			switch (field.kind) {
 					case FFun(f):
 						switch (f.expr.expr) {
 							case EBlock(exprs):
@@ -29,7 +23,6 @@ class RequestMacro {
 					default:
                         Context.error("@:injectRequestApi can only be used on function fields!", field.pos);
 				}
-			}
 		}
 
 		return fields;
