@@ -10,6 +10,7 @@ class RequestMacro {
 		final fields:Array<Field> = Context.getBuildFields();
 
 		for (field in fields) {
+			var meta = field.meta;
 			if (!meta.exists(m -> m.name == ":executeRequestApi")) continue;
 
 			switch (field.kind) {
