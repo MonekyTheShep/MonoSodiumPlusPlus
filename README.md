@@ -6,7 +6,7 @@ Basic e621 wrapper in haxe.
 This library is not thread safe. 
 
 
-
+> [!IMPORTANT]
 > **Warning:** This library defaults to the e926 (sfw version). Changing the arguments may expose adult content. Use responsibly.
 
 
