@@ -7,7 +7,7 @@ This library is not thread safe.
 
 
 
-> **Warning:** This library defaults to the e926 (sfw version). Changing the args may expose adult content. Use responsibly.
+> **Warning:** This library defaults to the e926 (sfw version). Changing the arguments may expose adult content. Use responsibly.
 
 
 # TODO
