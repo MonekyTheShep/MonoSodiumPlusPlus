@@ -13,9 +13,9 @@ This library is not thread safe.
 # TODO
 
 ```
-More Endpoints
-Fix random post schematic.
 Custom requests for PATCH and DELETE
+
+Temporary fix for v2 API update.
 ```
 
 # Example Usage
