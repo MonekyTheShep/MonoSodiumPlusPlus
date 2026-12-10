@@ -13,9 +13,9 @@ This library is not thread safe.
 # TODO
 
 ```
-More endpoints
+More Endpoints
+Fix random post schematic.
 Custom requests for PATCH and DELETE
-Javascript Support
 ```
 
 # Example Usage
