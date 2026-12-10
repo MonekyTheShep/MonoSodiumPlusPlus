@@ -56,6 +56,8 @@ class RequestApi {
             }    
         }
             
+        httpBuilder.setParam('v1', 'true');
+
         if (request.params != null) { 
             var dynamicParam:DynamicAccess<Dynamic> = request.params;
             for (field => value in dynamicParam) {
