@@ -1,11 +1,8 @@
 package monosodiumplusplus;
 
 
+import monosodiumplusplus.endpoints.posts.Posts;
 import monosodiumplusplus.net.endpoint.RequestApi;
-import monosodiumplusplus.endpoints.posts.RandomPost;
-import monosodiumplusplus.endpoints.posts.SinglePost;
-import monosodiumplusplus.endpoints.posts.MultiPost;
-import monosodiumplusplus.net.utility.RateLimiter;
 
 /**
 * Mirrors for the E621/E926 wrapper
@@ -28,9 +25,7 @@ class MonoSodiumPlusPlus {
     var monsodiumType:MonosodiumFlavor;
     var requestApi:RequestApi;
 
-    @:lazyInitialise public var posts:MultiPost;
-    @:lazyInitialise public var post:SinglePost;
-    @:lazyInitialise public var randomPost:RandomPost;
+    @:lazyInitialise public var posts:Posts;
     public var verboseMode:Bool;
 
     /**
@@ -48,16 +43,11 @@ class MonoSodiumPlusPlus {
     * @return The current wrapper URL
     */
 
-    public function getUrl():String {
+    public function currentUrl():String {
+        if (this.monsodiumType == E926) 
+            return 'https://$E926.net';
 
-        var url:String;
-        switch (this.monsodiumType) {
-            case E621: 
-                url = 'https://$E621.net';
-            case E926:
-                url = 'https://$E926.net';
-        }
-        return url;
+        return 'https://$E621.net';
     }
 
     /**

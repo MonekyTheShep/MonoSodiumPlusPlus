@@ -1,5 +1,7 @@
 package monosodiumplusplus.endpoints.posts.query;
 
-typedef BasePostQuery = {
+typedef PostsQuery = {
     var tags:Array<String>;
+    var limit:Int;
+    var page:Int;
 }
