@@ -21,40 +21,25 @@ Temporary fix for v2 API update.
 # Example Usage
 ```haxe
 var monosodium:MonoSodiumPlusPlus = new MonoSodiumPlusPlus();
+monosodium.verboseMode = true; 
 
 // for e621 support add MonosodiumFlavor.E621 to the args of MonosodiumPlusPlus
 
-monosodium.login("username", "api_token");
+// monosodium.login("username", "api_token");
 
+function onError(err) {
+	trace(err);
+}
 
 // search individual post
 final POST_ID:Int = 5833293;
 
-monosodium.post.search(
-        POST_ID,
-        postData -> {   
-            trace("Post ID: ", postData.post.id);
-        }, 
-        err -> trace("Error: " + err));
+monosodium.posts.get(POST_ID, posts -> {
+	trace(posts.post.id);
+}, onError);
 
-// search multiple posts with tags
-final PAGE_NUMBER:Int = 1;
-final POST_LIMIT:Int = 20;
-
-monosodium.posts.search({tags: ["femboy", "-female"], page: PAGE_NUMBER, limit: POST_LIMIT},
-        postsData -> {
-                for(post in postsData.posts) {
-                        trace("Post ID: ", post.id);
-                }
-        }, 
-        err -> trace("Error: " + err));
-
-// pull a random post with tags
-monosodium.randomPost.search(
-        {tags: ["femboy", "-female"]},
-        postData -> {   
-                trace("Post ID: ", postData.post.id);
-        },
-        err -> trace("Error: " + err));
+monosodium.posts.random({tags: ["femboy", "-female"]}, posts -> {
+	trace(posts.post.id);
+}, onError);
 
 ```
