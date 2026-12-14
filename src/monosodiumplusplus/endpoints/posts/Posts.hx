@@ -36,18 +36,18 @@ class Posts extends Endpoint {
 
     /**
 	 * Search Post EndPoint
-	 * @param id The Post's ID you want to search.
+	 * @param randomPostsQuery The query of random post.
 	 * @param onSuccess Callback function that receives the single post.
 	 * @param onError Callback function that receives the error message.
 	 */
 
 	@:executeRequestApi
-	public function random(randomPostQuery:RandomPostsQuery, onSuccess:Post->Void, onError:String->Void):Void {
-		PostUtility.validateTags(randomPostQuery.tags);
+	public function random(randomPostsQuery:RandomPostsQuery, onSuccess:Post->Void, onError:String->Void):Void {
+		PostUtility.validateTags(randomPostsQuery.tags);
 
 		final url:String = monosodium.currentUrl() + Routes.RandomPost;
 
-        var combineTags = PostUtility.trimTags(randomPostQuery.tags).join(" ");
+        var combineTags = PostUtility.trimTags(randomPostsQuery.tags).join(" ");
 
         var endpointRequest:Request = {
             url: url,
