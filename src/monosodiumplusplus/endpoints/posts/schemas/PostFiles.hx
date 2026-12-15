@@ -52,6 +52,8 @@ typedef PostSamples = {
 typedef PostFilesVideo = {
     var has:Bool;
     var original:PostSampleAlternate;
+    var variants:PostVariants;
+    var samples:PostSamples;
 }
 
 typedef PostFiles = {
