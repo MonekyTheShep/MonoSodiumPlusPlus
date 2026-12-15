@@ -30,7 +30,6 @@ class Main {
 			for (post in posts)
 			{
 				trace(post.id);
-				trace(post.files.sample.jpg);
 			}
 		}, onError);
 
