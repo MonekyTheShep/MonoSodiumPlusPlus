@@ -32,8 +32,8 @@ function onError(err) {
 // Fetch individual post
 final POST_ID:Int = 5833293;
 
-monosodium.posts.fetchPost(POST_ID, posts -> {
-	trace(posts.post.id);
+monosodium.posts.fetchPost(POST_ID, post -> {
+	trace(post.id);
 }, onError);
 
 // Fetch multiple post
@@ -49,7 +49,7 @@ monosodium.posts.fetchPosts({tags: ["femboy", "-female"], page: PAGE_NUMBER, lim
 
 // Fetch random post
 monosodium.posts.fetchRandom({tags: ["femboy", "-female"]}, posts -> {
-	trace(posts.post.id);
+	trace(posts.id);
 }, onError);
 
 ```
