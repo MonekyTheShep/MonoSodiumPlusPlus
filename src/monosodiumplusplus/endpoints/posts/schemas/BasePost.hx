@@ -1,6 +1,7 @@
 package monosodiumplusplus.endpoints.posts.schemas;
 
 import monosodiumplusplus.endpoints.posts.schemas.PostFiles;
+import monosodiumplusplus.endpoints.posts.schemas.PostFlags;
 import monosodiumplusplus.endpoints.posts.schemas.PostRelationships;
 
 typedef BasePost = {
@@ -12,6 +13,10 @@ typedef BasePost = {
     var uploader_id:Int;
     var uploader_name:Int;
     var approver_id:Int;
+
+    var flags:PostFlags;
+    var has:PostHas;
+    var relationships:Array<PostRelationships>;
     
     var pools:Array<Int>;
     var rating:Array<String>;
