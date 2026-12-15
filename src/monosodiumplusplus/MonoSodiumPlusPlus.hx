@@ -25,7 +25,7 @@ class MonoSodiumPlusPlus {
     var monsodiumType:MonosodiumFlavor;
     var requestApi:RequestApi;
 
-    @:lazyInitialise public var posts:Posts;
+    @:lazyInitialise public var posts:_Posts;
     public var verboseMode:Bool;
 
     /**
