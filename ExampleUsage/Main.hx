@@ -27,7 +27,7 @@ class Main {
 		final POST_LIMIT:Int = 20;
 
 		monosodium.posts.fetchPosts({tags: ["femboy", "-female"], page: PAGE_NUMBER, limit: POST_LIMIT}, posts -> {
-			for (post in posts.posts)
+			for (post in posts)
 			{
 				trace(post.id);
 			}

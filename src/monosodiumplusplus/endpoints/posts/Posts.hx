@@ -4,7 +4,6 @@ import monosodiumplusplus.endpoints.posts.schemas.BasePost;
 import monosodiumplusplus.endpoints.posts.query.PostsQuery;
 import monosodiumplusplus.endpoints.posts.query.RandomPostsQuery;
 import monosodiumplusplus.endpoints.posts.utility.PostUtility;
-import monosodiumplusplus.endpoints.posts.schemas.BasePost.Posts;
 import monosodiumplusplus.net.endpoint.Request;
 import monosodiumplusplus.endpoints.base.Endpoint;
 
@@ -43,7 +42,7 @@ class _Posts extends Endpoint {
     */
 
     @:executeRequestApi
-    public function fetchPosts(multiPostQuery:PostsQuery, onSuccess:Posts->Void, onError:String->Void):Void {
+    public function fetchPosts(multiPostQuery:PostsQuery, onSuccess:Array<BasePost>->Void, onError:String->Void):Void {
         final validLimit = (0 <= multiPostQuery.limit) && (multiPostQuery.limit <= 320);
         if (!validLimit) {
             throw new haxe.Exception("Can only set limit between 0-320");

@@ -3,10 +3,6 @@ package monosodiumplusplus.endpoints.posts.schemas;
 import monosodiumplusplus.endpoints.posts.schemas.PostFiles;
 import monosodiumplusplus.endpoints.posts.schemas.PostRelationships;
 
-typedef Posts = {
-    var posts:Array<BasePost>;
-}
-
 typedef BasePost = {
     var id:Int;
     var created_at:String;
@@ -18,7 +14,7 @@ typedef BasePost = {
     var approver_id:Int;
     
     var pools:Array<Int>;
-    // rating
+    var rating:Array<String>;
     var locked_tags:Array<String>;
     var sources:Array<String>;
     var description:String;

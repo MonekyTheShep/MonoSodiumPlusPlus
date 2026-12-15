@@ -30,8 +30,28 @@ typedef PostFilesSample = {
     var webp:Null<String>;
 }
 
+typedef PostSampleAlternate = {
+    var fps:Float;
+    var codec:Null<String>;
+    var size:Int64;
+    var width:Int;
+    var height:Int;
+    var url:Null<String>;
+}
+
+typedef PostVariants = {
+    var webm:PostSampleAlternate;
+    var mp4:PostSampleAlternate;
+}
+
+typedef PostSamples = {
+    var p480:PostSampleAlternate;
+    var p720:PostSampleAlternate;
+}
+
 typedef PostFilesVideo = {
-    
+    var has:Bool;
+    var original:PostSampleAlternate;
 }
 
 typedef PostFiles = {
