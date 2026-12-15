@@ -1,5 +1,6 @@
 package monosodiumplusplus.endpoints.posts.schemas;
 
+import monosodiumplusplus.endpoints.posts.schemas.PostStats;
 import monosodiumplusplus.endpoints.posts.schemas.PostFiles;
 import monosodiumplusplus.endpoints.posts.schemas.PostFlags;
 import monosodiumplusplus.endpoints.posts.schemas.PostRelationships;
@@ -13,11 +14,10 @@ typedef BasePost = {
     var uploader_id:Int;
     var uploader_name:Int;
     var approver_id:Int;
-
+    var stats:PostStats;
     var flags:PostFlags;
     var has:PostHas;
-    var relationships:Array<PostRelationships>;
-    
+    var relationships:PostRelationships;
     var pools:Array<Int>;
     var rating:Array<String>;
     var locked_tags:Array<String>;
