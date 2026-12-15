@@ -19,7 +19,7 @@ class RequestApi {
     }
 
     public function request(request:Request, onSuccess:String->Void, onError:String->Void):Void {
-        rateLimiter.enqueue(CALL(() -> executeRequest(request, onSuccess, onError)));
+        rateLimiter.enqueue(() -> executeRequest(request, onSuccess, onError));
     }
 
     public function executeRequest(request:Request, onSuccess:String->Void, onError:String->Void):Void {
@@ -55,8 +55,6 @@ class RequestApi {
                 httpBuilder.setHeader(field, Std.string(value));    
             }    
         }
-            
-        httpBuilder.setParam('v1', 'true'); // Temporary solution
 
         if (request.params != null) { 
             var dynamicParam:DynamicAccess<Dynamic> = request.params;

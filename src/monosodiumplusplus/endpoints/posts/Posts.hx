@@ -1,9 +1,9 @@
 package monosodiumplusplus.endpoints.posts;
 
+import monosodiumplusplus.endpoints.posts.schemas.BasePost;
 import monosodiumplusplus.endpoints.posts.query.PostsQuery;
 import monosodiumplusplus.endpoints.posts.query.RandomPostsQuery;
 import monosodiumplusplus.endpoints.posts.utility.PostUtility;
-import monosodiumplusplus.endpoints.posts.schemas.BasePost.Post;
 import monosodiumplusplus.endpoints.posts.schemas.BasePost.Posts;
 import monosodiumplusplus.net.endpoint.Request;
 import monosodiumplusplus.endpoints.base.Endpoint;
@@ -22,7 +22,7 @@ class _Posts extends Endpoint {
 	 */
 
 	@:executeRequestApi
-	public function fetchPost(id:Int, onSuccess:Post->Void, onError:String->Void):Void {
+	public function fetchPost(id:Int, onSuccess:BasePost->Void, onError:String->Void):Void {
 		if (id < 0)
 			throw new haxe.Exception("Invalid ID");
 		final url:String = monosodium.currentUrl() + Routes.PostById(Std.string(id));
@@ -76,7 +76,7 @@ class _Posts extends Endpoint {
 	 */
 
 	@:executeRequestApi
-	public function fetchRandom(randomPostsQuery:RandomPostsQuery, onSuccess:Post->Void, onError:String->Void):Void {
+	public function fetchRandom(randomPostsQuery:RandomPostsQuery, onSuccess:BasePost->Void, onError:String->Void):Void {
 		PostUtility.validateTags(randomPostsQuery.tags);
 
 		final url:String = monosodium.currentUrl() + Routes.RandomPost;

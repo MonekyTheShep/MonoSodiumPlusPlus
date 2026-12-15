@@ -19,7 +19,7 @@ class Main {
 		final POST_ID:Int = 5833293;
 
 		monosodium.posts.fetchPost(POST_ID, posts -> {
-			trace(posts.post.id);
+			trace(posts.id);
 		}, onError);
 
 		// Fetch multiple post
@@ -35,7 +35,7 @@ class Main {
 
 		// Fetch random post
 		monosodium.posts.fetchRandom({tags: ["femboy", "-female"]}, posts -> {
-			trace(posts.post.id);
+			trace(posts.id);
 		}, onError);
 	}
 }

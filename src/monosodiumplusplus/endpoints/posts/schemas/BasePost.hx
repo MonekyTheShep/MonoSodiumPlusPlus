@@ -3,10 +3,6 @@ package monosodiumplusplus.endpoints.posts.schemas;
 import monosodiumplusplus.endpoints.posts.schemas.PostFiles;
 import monosodiumplusplus.endpoints.posts.schemas.PostRelationships;
 
-typedef Post = {
-    var post:BasePost;
-}
-
 typedef Posts = {
     var posts:Array<BasePost>;
 }
