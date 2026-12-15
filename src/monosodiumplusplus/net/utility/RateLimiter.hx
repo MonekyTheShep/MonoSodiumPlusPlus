@@ -11,7 +11,7 @@ class RateLimiter {
     var capacity:Int;
     var tokens:Float;
     var lastCheck:Float;
-    var queue: Array<Task>;
+    var queue: Array<Void->Void>;
     var alive:Bool = false;
     var monosodium:MonoSodiumPlusPlus;
     
@@ -23,11 +23,11 @@ class RateLimiter {
         this.capacity = capacity;
         this.tokens = capacity;
         this.lastCheck = haxe.Timer.stamp();
-        this.queue = new Array<Task>();
+        this.queue = new Array<Void->Void>();
         this.monosodium = monosodium;
     }
 
-    public function enqueue(task: Task):Void {
+    public function enqueue(task:Void->Void):Void {
         queue.push(task);
         // If its not alive then start the chain of removing tasks
         if (!alive) scheduleTasks();
@@ -57,17 +57,8 @@ class RateLimiter {
         
     }
 
-    function execute(task:Task) {
-        switch task {
-                case CALL(fun): fun();
-        }
-        // try {
-        //     switch task {
-        //         case CALL(fun): fun();
-        //     }
-        // } catch (err:Dynamic) {
-        //     trace('Task failed to execute with error: $err');
-        // }
+    function execute(task:Void->Void) {
+        task();
     }
 
     public function taskTick():Void {
