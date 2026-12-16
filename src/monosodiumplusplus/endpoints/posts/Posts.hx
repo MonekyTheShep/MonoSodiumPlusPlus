@@ -13,13 +13,6 @@ import monosodiumplusplus.endpoints.base.Endpoint;
 
 class _Posts extends Endpoint {
 
-	/**
-	 * Search Post EndPoint
-	 * @param id The Post's ID you want to search.
-	 * @param onSuccess Callback function that receives the single post.
-	 * @param onError Callback function that receives the error message.
-	 */
-
 	@:executeRequestApi
 	public function fetchPost(id:Int, onSuccess:BasePost->Void, onError:String->Void):Void {
 		if (id < 0)
@@ -34,45 +27,31 @@ class _Posts extends Endpoint {
 		};
 	}
 
-	/**
-     * Search Multi Post EndPoint
-     * @param multiPostQuery Query to send to API.
-     * @param onSuccess Callback function that receives the multiple posts.
-     * @param onError Callback function that receives the error message.
-    */
-
     @:executeRequestApi
-    public function fetchPosts(multiPostQuery:PostsQuery, onSuccess:Array<BasePost>->Void, onError:String->Void):Void {
-        final validLimit = (0 <= multiPostQuery.limit) && (multiPostQuery.limit <= 320);
+    public function fetchPosts(postsQuery:PostsQuery, onSuccess:Array<BasePost>->Void, onError:String->Void):Void {
+        final validLimit = (0 <= postsQuery.limit) && (postsQuery.limit <= 320);
         if (!validLimit) {
             throw new haxe.Exception("Can only set limit between 0-320");
         } 
 
-        final validPage = (0 < multiPostQuery.page) && (multiPostQuery.page <= 750);
+        final validPage = (0 < postsQuery.page) && (postsQuery.page <= 750);
         if (!validPage) {
             throw new haxe.Exception("Can only set page number between 1-750");
         }
         
-        PostUtility.validateTags(multiPostQuery.tags);
+        PostUtility.validateTags(postsQuery.tags);
 
         final url:String = monosodium.currentUrl() + Routes.Posts;
 
-        var combineTags = PostUtility.trimTags(multiPostQuery.tags).join(" ");
+        var combineTags = PostUtility.trimTags(postsQuery.tags).join(" ");
 
         var endpointRequest:Request = {
             url: url,
             verboseMessage: 'Fetching Multiple Posts',
-            params: {limit : multiPostQuery.limit, page: multiPostQuery.page, tags: combineTags},
+            params: {limit : postsQuery.limit, page: postsQuery.page, tags: combineTags},
             method: Get
         };
     }
-
-    /**
-	 * Search Post EndPoint
-	 * @param randomPostsQuery The query of random post.
-	 * @param onSuccess Callback function that receives the random post.
-	 * @param onError Callback function that receives the error message.
-	 */
 
 	@:executeRequestApi
 	public function fetchRandom(randomPostsQuery:RandomPostsQuery, onSuccess:BasePost->Void, onError:String->Void):Void {
