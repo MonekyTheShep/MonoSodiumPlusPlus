@@ -22,7 +22,7 @@ class _Posts extends Endpoint {
 		var endpointRequest:Request = {
 			url: url,
 			params: {id: id},
-			verboseMessage: 'Fetching Single Post',
+			verboseMessage: 'Fetching Post',
 			method: Get
 		};
 	}
@@ -47,7 +47,7 @@ class _Posts extends Endpoint {
 
         var endpointRequest:Request = {
             url: url,
-            verboseMessage: 'Fetching Multiple Posts',
+            verboseMessage: 'Fetching Posts',
             params: {limit : postsQuery.limit, page: postsQuery.page, tags: combineTags},
             method: Get
         };
